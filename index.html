@@ -2,16 +2,17 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F3F5F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C1424" media="(prefers-color-scheme: dark)">
-<title>App Locale – V20</title>
+<title>App Locale – V30</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-v6-180.png">
-<link rel="icon" type="image/png" href="icon-v6-192.png">
+<!-- V29: nome nuovo dell'icona, così il telefono non riusa quella vecchia in memoria; dimensioni dichiarate -->
+<link rel="apple-touch-icon" sizes="180x180" href="icon-v29-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-v29-192.png">
 <meta name="apple-mobile-web-app-title" content="App Locale">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -425,7 +426,7 @@ label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:16px
 @media (min-width:960px){
   :root{--rail:88px;--tab:0px}
   .tabs{top:0;right:auto;width:var(--rail);height:auto;padding:calc(env(safe-area-inset-top) + 18px) 0 0;grid-template-columns:1fr;grid-auto-rows:76px;align-content:start;border-top:0;border-right:1px solid var(--line)}
-  .tabs::before{content:'';display:block;width:44px;height:44px;margin:0 auto 14px;border-radius:12px;background:url(icon-v6-192.png) center/cover}
+  .tabs::before{content:'';display:block;width:44px;height:44px;margin:0 auto 14px;border-radius:12px;background:url(icon-v29-192.png) center/cover}
   .sheet{left:calc(var(--rail) + 16px);bottom:16px;width:430px;max-height:calc(100vh - 110px)}
   .top{left:calc(var(--rail) + 16px)}
   .view{width:520px;right:auto;padding-inline:24px;border-right:1px solid var(--line);box-shadow:var(--shadow)}
@@ -598,6 +599,61 @@ body.on-map .chatbtn{display:grid}
 .tapask svg{width:15px;height:15px}
 .tapdot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--cobalt);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 @keyframes pop{from{opacity:0;transform:translateX(-50%) scale(.9)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+/* ===== V29 (prova V25 di Giovanni, 14–15/12) ===== */
+html,body{touch-action:manipulation}
+.utxt,.ptxt{white-space:pre-wrap;overflow-wrap:anywhere}
+/* segnalini più piccoli del 40% (28 → 17 px); l'area da toccare resta di 32 px; i miei hanno il bordo blu */
+.mk>.q-pin{position:absolute;left:50%;top:50%;width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-width:1.5px;font-size:10px}
+.mk>.q-pin.sos{width:25px;margin-left:-12.5px;border-radius:9px;font-size:8px;letter-spacing:-.02em}
+.mk>.q-pin.mine{border-color:#3150F5;border-width:2.5px;box-shadow:0 0 0 1.5px #fff,0 2px 8px rgba(15,27,51,.35)}
+.mk>.q-pin.glow::before{inset:-7px}
+.mk>.q-pin.sos.glow::before,.mk>.q-pin.sos.fresh::before,.mk>.q-pin.sos.fresh::after{border-radius:14px}
+.mk>.q-pin.sel{transform:scale(1.75);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--c),0 6px 16px rgba(15,27,51,.45)}
+.mk>.q-pin.mine.sel{box-shadow:0 0 0 2px #3150F5,0 6px 16px rgba(15,27,51,.45)}
+/* «Chiedi qui»: la posizione sta sul contenitore, così premendo il tasto non si sposta più da sotto il dito */
+.tapwrap{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 12px))}
+.tapwrap .tapask{transform:none;position:relative;min-height:46px;padding:0 18px 0 14px;border-radius:23px;touch-action:manipulation}
+.tapwrap .tapask:active{transform:scale(.97)}
+/* con un tipo scelto la tendina ha sempre la stessa altezza: passando da un tipo all'altro la mappa resta ferma */
+.sheet.typed:not(.min):not(.max):not(.dragging){height:46vh}
+@media (min-width:640px){.sheet.typed:not(.min):not(.max):not(.dragging){height:58vh}}
+/* dopo una ricerca resta solo «Chiedi a chi è lì» nella scheda del posto */
+.sheet.has-spot .askmini{display:none}
+.quickres{margin:8px 0 2px}
+.quickres .ok{background:var(--calm);border-color:var(--calm);color:#fff}
+.facts .tomap{margin-left:auto;min-width:40px;min-height:34px;margin-block:-6px;display:inline-grid;place-items:center;border-radius:12px;background:var(--surface2);font-size:16px;cursor:pointer}
+.chip.filt{display:inline-flex;align-items:center;gap:4px;margin:0 0 10px}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+.filtbox{padding:10px 12px}.filtbox .chips.wrap{margin:0;padding:0}
+#ptr{position:fixed;z-index:14;left:calc(50% + var(--rail)/2);top:calc(env(safe-area-inset-top) - 44px);width:40px;height:40px;border-radius:50%;background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center;opacity:0;pointer-events:none;transform:translate(-50%,0)}
+#ptr i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--mute)}
+#ptr.ready i,#ptr.spin i{border-top-color:var(--cobalt)}
+#ptr.spin i{animation:ptrspin .7s linear infinite}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
+label.srh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.srh .link,.srtop .link{min-height:32px;font-size:14px}
+.srtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.srord{margin:8px 0 4px;padding:0}
+/* ===== V30: Discussioni ===== */
+.seg.vsw{margin:2px 0 12px;background:var(--surface2)}
+.seg.vsw button{min-height:42px;font-weight:600}
+.seg.vsw button.on{background:color-mix(in srgb,var(--cobalt) 18%,transparent);color:var(--cobalt);box-shadow:none}
+.newdisc{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 12px;font-family:var(--display)}
+.newdisc svg{width:19px;height:19px}
+.dcard .dbody{margin:-2px 0 8px;font-size:14.5px;line-height:1.4;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tagh{overflow-wrap:anywhere}
+.ans.child{margin-left:22px}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 6px}
+.dhead .seg button{min-height:34px;font-size:13px;padding:0 10px;white-space:nowrap}
+.tagin{display:flex;gap:8px;margin-top:8px}.tagin button{flex:none}
+.kw.on{background:var(--cobalt);color:var(--on-cobalt)}
+.kw small{opacity:.7;font-weight:500}
+#dSug{align-items:center}
+.nrow{position:relative}
+.nrow .ntx{flex:1;min-width:0}
+.nmute{display:none;flex:none;min-height:38px;padding:0 12px;border-radius:12px;background:var(--surface2);font-size:13px;font-weight:650;align-self:center}
+.nrow.open .nmute{display:block}
+@media (hover:hover){.nrow.canmute:hover .nmute,.nmute:focus-visible{display:block}}
 </style>
 </head>
 <body>
@@ -606,7 +662,7 @@ body.on-map .chatbtn{display:grid}
 <!-- MAPPA -->
 <div id="mapUi">
   <div class="top">
-    <button class="searchbar" data-act="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Cerca posti, domande ed eventi</span></button>
+    <button class="searchbar" data-act="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Cerca posti, pin e discussioni</span></button>
     <button class="round" data-act="locate" aria-label="Centra sulla mia posizione"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 3 3 10.5l7.5 2.6L13 21z"/></svg></button>
     <button class="round" data-act="layers" aria-label="Livelli della mappa: 3D, traffico, riavvolgi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></button>
     <button class="round hide" id="btnSim" data-act="sim" aria-label="Modalità prova: tocca la mappa per spostarti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="5"/></svg></button>
@@ -615,10 +671,8 @@ body.on-map .chatbtn{display:grid}
   <div class="mapf" id="mapF" role="group" aria-label="Traffico"><button class="chip trf" id="trfChip" data-act="trafficChip" role="switch" aria-checked="false" aria-label="Traffico live"><i aria-hidden="true"></i>Traffico</button></div>
   <!-- V24: il nome del posto sta sulla mappa (prima era il titolo grande della tendina); non si tocca, i tocchi passano alla mappa -->
   <div class="placetag" id="placeTag" aria-live="polite"><b id="placeName">Sto cercando dove sei…</b><small id="placeSub">Consenti l'accesso alla posizione</small></div>
-  <!-- V24: tasto Discussioni (chatpin, sezione da sviluppare nella prossima versione) -->
+  <!-- V24: tasto Discussioni; V30: apre la sezione Discussioni -->
   <button class="round chatbtn" id="chatBtn" data-act="chatroom" aria-label="Discussioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2.5h-6V13"/></svg></button>
-  <!-- V25: il puntatore centra solo la mappa; per qualche secondo compare questa scorciatoia per chiedere dove sei -->
-  <button class="askhint hide" id="askHint" data-act="askHere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Chiedi qui</button>
   <div class="replay hide" id="replay"><button class="sec" id="rpPlay" aria-label="Riproduci le ultime 24 ore">▶</button><input type="range" id="rpRange" min="-1440" max="0" step="10" value="0" aria-label="Riavvolgi la mappa"><b id="rpLbl">Adesso</b><button class="sec" id="rpClose">Chiudi</button></div>
   <div class="sim hide" id="simBadge">Modalità prova: tocca la mappa per spostarti</div>
   <section class="sheet min m-map" id="sheet" aria-label="Cosa succede intorno a me">
@@ -642,6 +696,7 @@ body.on-map .chatbtn{display:grid}
 <section class="view hide" id="v-feed"></section>
 <section class="view hide" id="v-friends"></section>
 <section class="view hide" id="v-groups"></section>
+<section class="view hide" id="v-disc" aria-label="Discussioni"></section>
 <section class="view hide" id="v-act"></section>
 <section class="view hide" id="v-me"></section>
 
@@ -663,7 +718,7 @@ body.on-map .chatbtn{display:grid}
 <!-- ACCESSO -->
 <div class="auth" id="auth">
   <div class="abox">
-    <img class="logo" src="icon-v6-192.png" alt="">
+    <img class="logo" src="icon-v29-192.png" alt="">
     <h1>App Locale</h1>
     <p class="sub">Chiedi a chi è lì. Prototipo in prova: entra con Google o crea un account con la tua email.</p>
     <div id="aMain">
@@ -704,7 +759,7 @@ body.on-map .chatbtn{display:grid}
       <button class="sec big" id="aOut" type="button">Esci</button>
     </div>
     <p class="amsg" id="aMsg" role="status"></p>
-    <p class="demo">Prototipo V28</p>
+    <p class="demo">Prototipo V30</p>
   </div>
 </div>
 
@@ -717,8 +772,13 @@ const KEY='applocale_v04_local', M=60e3, H=3600e3;
 const SB_URL='https://vhiclnqctevaoskmbhsb.supabase.co';
 const SB_KEY='sb_publishable__5HWOzGO6ucSVEQefnRnjw_17xy5o0U';
 const APP_URL=location.origin+location.pathname;
+// V29: chi apre un link condiviso senza essere collegato lo perdeva durante l'accesso (Google torna senza il #): lo tengo da parte per 30 minuti
+const DEEP=/^#(post|group|disc|tag)=/;
+try{if(DEEP.test(location.hash))localStorage.setItem('applocale_deeplink',JSON.stringify({h:location.hash,t:Date.now()}))}catch(e){}
+function takeDeep(){try{const d=JSON.parse(localStorage.getItem('applocale_deeplink')||'null');localStorage.removeItem('applocale_deeplink');
+  if(d&&DEEP.test(d.h)&&!DEEP.test(location.hash)&&Date.now()-d.t<30*60e3)history.replaceState(null,'',location.pathname+location.search+d.h)}catch(e){}}
 const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-let VIS_OK=false,VISMAP={}; // V22: pin solo per gli amici, attivo dopo supabase/18_v22_pin_solo_amici.sql
+let VIS_OK=false,VISMAP={},CLOSEMAP={},DISC_OK=null; // DISC_OK: V30, true quando nel database ci sono le Discussioni (supabase/22) // V22: pin solo per gli amici, attivo dopo supabase/18_v22_pin_solo_amici.sql
 let myId=null,myEmail='',PROF={},FR=[],NOTIFS=[],LOC={},GROUPS=[],GMEM=[],GPOSTS=[],ZONES=[],GSUM={},GT={},GR={},TMETA={};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -786,7 +846,7 @@ function seed(){
   ];
   const notifs=[
     {id:uid(),text:'Nuova domanda vicino a te: “Coda al casello di Bergamo…”',t:ago(8),read:false},
-    {id:uid(),text:'Sara runs vuole essere tua amica',t:ago(50),read:false,tab:'me'},
+    {id:uid(),text:'Sara runs vuole essere tua amica',t:ago(50),read:false,tab:'friends'},
     {id:uid(),text:'Molto votata intorno a te: “Treni in ritardo sulla Bergamo–Milano…”',t:ago(15),read:false},
     {id:uid(),text:'Benvenuto! Le conversazioni con il bollino Esempio sono demo, le altre sono vostre.',t:ago(1),read:false}
   ];
@@ -838,13 +898,32 @@ function applyRes(p){const author=p.authorId||(p.mine?myId:null);let rb=p.resBy|
     p.resOthers=others.length;p.crowdClosed=!p.authRes&&others.length>=SOS_CLOSE_N;
     p.sosPend=!p.authRes&&!p.crowdClosed&&!!others.length&&!!author;p.resolved=p.authRes||p.crowdClosed}
   else{p.sosPend=false;p.resOthers=0;p.crowdClosed=false;p.resolved=p.authRes} // V25: Domande e Notizie le chiude solo chi le ha scritte (o la scadenza); prima bastavano 2 «risolto»
+  // V29: con supabase/21 la chiusura è scritta sul pin (closed_at) e vale per tutti, anche se le conferme non sono ancora arrivate
+  if(p.closedAt){p.resolved=true;p.sosPend=false;p.crowdClosed=p.closedBy==='people'}
   return p}
 // V24: la colonna renewed_at arriva con supabase/19; senza, il rinnovo resta nascosto e il resto funziona come prima
-async function visSel(){if(RENEW_OK!==false){const r=await sb.from('posts').select('id,visibility,renewed_at');
+async function visSel(){if(CLOSE_OK!==false){const r=await sb.from('posts').select('id,visibility,renewed_at,closed_at,closed_by'); // V29
+    if(!r.error){CLOSE_OK=RENEW_OK=true;return r}if(!/closed_|renewed_at/.test(r.error.message||''))return r;CLOSE_OK=false}
+  if(RENEW_OK!==false){const r=await sb.from('posts').select('id,visibility,renewed_at');
     if(!r.error){RENEW_OK=true;return r}if(!/renewed_at/.test(r.error.message||''))return r;RENEW_OK=false}
   return sb.from('posts').select('id,visibility')}
-async function load(){
+/* V29: più aggiornamenti possono partire insieme (tempo reale, tocchi, ritorno in primo piano). Prima una risposta vecchia arrivata
+   tardi riscriveva quella nuova (pin chiusi che ricomparivano) e un singolo errore di rete mostrava «Errore dal database» e lasciava
+   tutto fermo. Ora vale solo l'ultima lettura, e gli errori di rete o di sessione scaduta si riprovano da soli. */
+let CLOSE_OK=null,loadSeq=0,loadP=null,loadRetryT=null;
+const netErr=e=>{const m=String(e&&(e.message||e)||'');return !e||!e.code||/^(PGRST30|PGRST00|57|53|08)/.test(String(e.code))||/fetch|network|load failed|timeout|JWT|aborted/i.test(m)};
+function load(){const seq=++loadSeq;const run1=async()=>{
+    for(let i=0;i<3;i++){let r;try{r=await load0(seq)}catch(e){r={err:e}}
+      if(seq!==loadSeq)return loadP; // è partita una lettura più nuova: vale quella
+      if(!r.err)return true;
+      if(!netErr(r.err)){toast('Errore dal database: '+(r.err.message||''));return false}
+      if(/JWT|PGRST30/i.test((r.err.message||'')+(r.err.code||'')))await sb.auth.refreshSession().catch(()=>{});
+      if(i<2)await new Promise(ok=>setTimeout(ok,700*(i+1)));if(seq!==loadSeq)return loadP}
+    toast('Connessione lenta: riprovo tra poco');clearTimeout(loadRetryT);loadRetryT=setTimeout(reloadSoon,8000);return false};
+  return loadP=run1()}
+async function load0(seq){
   clearTimeout(loadT);loadT=setTimeout(()=>$('#loading').classList.remove('hide'),700);
+  if(DISC_OK)discLoad();else if(DISC_OK===null)await discLoad().catch(()=>{}); // V30
   const since=iso(now()-24*H);
   const old=iso(now()-72*H); // V13: le domande durano al massimo 48 ore, risposte e voti più vecchi non servono
   const [pl,rp,po,an,vo,pr,fr,nt,rx,lc,gr,gm,gp,zn,bl,pf,vi]=await Promise.all([
@@ -855,7 +934,7 @@ async function load(){
     sb.from('votes').select('user_id,post_id,answer_id').gt('created_at',old),
     sb.from('profiles').select('id,display_name,color,avatar_url,username,share_location,share_precision,alerts_nearby,alert_radius_m,privacy_accepted_at,location_consent_at'),
     sb.from('friendships').select('id,requester_id,addressee_id,status'),
-    sb.from('notifications').select('id,kind,post_id,group_id,body,read_at,created_at').order('created_at',{ascending:false}).limit(60),
+    sb.from('notifications').select('id,kind,post_id,group_id,body,read_at,created_at'+(DISC_OK?',discussion_id':'')).order('created_at',{ascending:false}).limit(60),
     sb.from('post_reactions').select('post_id,user_id,kind,created_at'),
     sb.from('locations').select('user_id,lat,lng,accuracy_m,precision,share_until,updated_at'),
     sb.from('groups').select('id,name,description,color,place_label,created_by,created_at'),
@@ -866,10 +945,12 @@ async function load(){
     sb.from('post_follows').select('post_id,muted'),
     visSel() // V22: se la colonna non c'è ancora (SQL 18 non eseguito) l'errore si ignora e il pin resta sempre pubblico; V24: anche la data del rinnovo (SQL 19)
   ]);
-  clearTimeout(loadT);$('#loading').classList.add('hide');lastLoad=now();
+  if(seq!==loadSeq)return{};
+  clearTimeout(loadT);$('#loading').classList.add('hide');
   const err=[pl,rp,po,an,vo,pr,fr,nt,rx,lc,gr,gm,gp,zn,bl,pf].find(r=>r.error);
-  if(err){toast('Errore dal database: '+err.error.message);return false}
-  VIS_OK=!vi.error;VISMAP={};RENEWMAP={};if(VIS_OK)(vi.data||[]).forEach(r=>{VISMAP[r.id]=r.visibility||'public';if(r.renewed_at)RENEWMAP[r.id]=Date.parse(r.renewed_at)});
+  if(err)return{err:err.error};
+  lastLoad=now();
+  VIS_OK=!vi.error;VISMAP={};RENEWMAP={};CLOSEMAP={};if(VIS_OK)(vi.data||[]).forEach(r=>{VISMAP[r.id]=r.visibility||'public';if(r.closed_at)CLOSEMAP[r.id]={t:Date.parse(r.closed_at),by:r.closed_by};if(r.renewed_at)RENEWMAP[r.id]=Date.parse(r.renewed_at)});
   PROF={};pr.data.forEach(p=>PROF[p.id]={n:p.display_name,c:p.color,a:p.avatar_url,u:p.username,sh:!!p.share_location&&!!p.location_consent_at,pv:!!p.privacy_accepted_at,sp:p.share_precision||'exact',al:p.alerts_nearby!==false,ar:p.alert_radius_m||500});
   GROUPS=gr.data;GMEM=gm.data;GSUM={};(gp.data||[]).forEach(x=>GSUM[x.group_id]={topics:x.topics,last:Date.parse(x.last_at)});ZONES=zn.data;
   if(PROF[myId]){db.me.name=PROF[myId].n}
@@ -877,7 +958,7 @@ async function load(){
   if(ADMIN===null)sb.rpc('is_admin').then(r=>{ADMIN=!!r.data;if(ADMIN)loadReports()});
   LOC={};lc.data.forEach(l=>{const until=l.share_until?Date.parse(l.share_until):null;LOC[l.user_id]={lat:l.lat,lng:l.lng,acc:l.accuracy_m,area:l.precision==='area',until,t:Date.parse(l.updated_at)}});
   FR=fr.data.map(f=>({id:f.id,other:f.requester_id===myId?f.addressee_id:f.requester_id,status:f.status,incoming:f.addressee_id===myId}));
-  NOTIFS=nt.data.map(n=>({id:'db'+n.id,dbId:n.id,text:n.body,t:Date.parse(n.created_at),read:!!n.read_at,post:n.post_id,group:n.group_id,tab:n.kind.startsWith('friend')||n.kind==='report'?'me':null}));
+  NOTIFS=nt.data.map(n=>({id:'db'+n.id,dbId:n.id,text:n.body,t:Date.parse(n.created_at),read:!!n.read_at,post:n.post_id,group:n.group_id,disc:n.discussion_id||null,tab:n.kind.startsWith('friend')?'friends':n.kind==='report'?'settings':null})); // V29: la richiesta di amicizia si apre in Amici (prima Impostazioni restava sopra)
   const T=r=>r.is_demo?now()-(r.demo_offset_min||0)*M:Date.parse(r.created_at);
   const who=r=>r.author_id?(r.author_id===myId?'me':r.author_id):r.demo_author;
   const vP={},vA={},myP=new Set(),myA=new Set();
@@ -892,7 +973,7 @@ async function load(){
   const myAns=new Set(an.data.filter(a=>a.author_id===myId).map(a=>a.post_id)); // V15: chi ha risposto riceve gli avvisi finché non silenzia
   db.posts=po.data.filter(p=>showDemo()||!p.is_demo).map(p=>{const t=T(p),dur=Date.parse(p.expires_at)-Date.parse(p.created_at),x=RX[p.id]||rxNew();
     const tc=typeCats(p);
-    return applyRes({id:p.id,authorId:p.author_id,resBy:x.resolved,resT:x.rt,holdT:p.author_id?x.ht[p.author_id]||0:0,type:tc.type,cats:tc.cats,cat:tc.cats[0]||'',vis:VISMAP[p.id]||'public',renewedAt:RENEWMAP[p.id]||null,placeId:p.place_id,lat:p.lat,lng:p.lng,place:p.place_label,by:who(p),mine:p.author_id===myId,
+    return applyRes({id:p.id,authorId:p.author_id,resBy:x.resolved,resT:x.rt,holdT:p.author_id?x.ht[p.author_id]||0:0,type:tc.type,cats:tc.cats,cat:tc.cats[0]||'',vis:VISMAP[p.id]||'public',renewedAt:RENEWMAP[p.id]||null,closedAt:(CLOSEMAP[p.id]||{}).t||null,closedBy:(CLOSEMAP[p.id]||{}).by||null,placeId:p.place_id,lat:p.lat,lng:p.lng,place:p.place_label,by:who(p),mine:p.author_id===myId,
       text:p.body,photo:p.photo_url,t,exp:p.is_demo?t+dur:Date.parse(p.expires_at),radius:p.radius_m,
       confirms:(p.base_confirms||0)+x.confirm.size,myConfirm:x.confirm.has(myId),
       votes:p.base_votes+(vP[p.id]||0),voted:myP.has(p.id),follow:!MUTED.has(p.id)&&(FOLLOWS.has(p.id)||p.author_id===myId||myAns.has(p.id)),muted:MUTED.has(p.id),part:p.author_id===myId||myAns.has(p.id),demo:p.is_demo,
@@ -900,7 +981,7 @@ async function load(){
         votes:a.base_votes+(vA[a.id]||0),voted:myA.has(a.id),best:a.id===p.best_answer_id,demo:a.is_demo})).filter(a=>showDemo()||!a.demo)})})
     .filter(p=>!blocked.has(p.by));
   migrateLocal(); // V13: blocchi e "Segui" salvati sul telefono passano nel database, una volta sola
-  return true;
+  return{};
 }
 let reloadT=null;
 function reloadSoon(){clearTimeout(reloadT);reloadT=setTimeout(async()=>{if(await load()){render();refreshModal()}},900)}
@@ -923,15 +1004,19 @@ async function loadReports(){if(!ADMIN)return;
   const{data}=await sb.from('content_reports').select('id,target_type,target_id,target_user,reason,note,excerpt,created_at').eq('status','aperta').order('created_at',{ascending:false}).limit(50);
   REPORTS=data||[];if(tab==='me')render()}
 const REASONS=[['spam','Spam o pubblicità'],['falso','Informazione falsa'],['offensivo','Offensivo o molesto'],['pericoloso','Pericoloso'],['privacy','Rivela dove si trova una persona o dati privati'],['altro','Altro']];
-const TT={post:'Domanda o notizia',answer:'Risposta',group_post:'Messaggio in un gruppo',user:'Persona'};
+const TT={post:'Domanda o notizia',answer:'Risposta',group_post:'Messaggio in un gruppo',user:'Persona',discussion:'Discussione',discussion_reply:'Risposta in una discussione'};
 function authorOf(type,id){if(type==='user')return id;
   if(type==='post'){const p=db.posts.find(x=>x.id===id);return p&&p.by}
   if(type==='answer'){for(const p of db.posts){const a=p.answers.find(x=>x.id===id);if(a)return a.by}return null}
-  if(type==='group_post'){const x=GPOSTS.find(y=>y.id===id);return x&&x.author_id}return null}
+  if(type==='group_post'){const x=GPOSTS.find(y=>y.id===id);return x&&x.author_id}
+  if(type==='discussion'){const d=DD.get(id);return d&&dWho(d.author_id)}
+  if(type==='discussion_reply'){for(const l of DR.values()){const a=l.find(x=>x.id===id);if(a)return dWho(a.author_id)}}
+  return null}
 function refreshModal(){keepScroll=true;try{refreshModal0()}finally{keepScroll=false}}
 function refreshModal0(){
   if(modalKind==='thread'&&openId){const ta=$('#ansText');if((!ta||!ta.value)&&!ansPhoto)openThread(openId)}
   if((modalKind==='group'||modalKind==='gpost')&&openId){const ta=$('#gText');if((!ta||!ta.value)&&!gPhoto)(modalKind==='group'?openGroup:openGPost)(openId)}
+  if(modalKind==='disc'&&openId){const ta=$('#dText');if((!ta||!ta.value)&&!dPhoto&&!dReplyTo)openDisc(openId,true)}
   if(modalKind==='place'&&openId)openPlace(openId);
   if(modalKind==='profile'&&openId)openProfile(openId);
 }
@@ -940,7 +1025,7 @@ function refreshModal0(){
 // già usati, richiesta di amicizia già esistente) l'operazione NON è riuscita: messaggio chiaro e modulo aperto.
 const DUP_OK=['votes_post_uq','votes_answer_uq','post_reactions_pkey','post_follows_pkey','user_blocks_pkey','group_members_pkey'];
 const DUP_MSG={profiles_username_uq:'Questo nome utente è già preso, scegline un altro.',groups_name_uidx:'Esiste già un gruppo con questo nome.',
-  friendships_pair_uq:'C’è già una richiesta di amicizia tra voi: guarda in Profilo.'};
+  friendships_pair_uq:'C’è già una richiesta di amicizia tra voi: guarda in Amici.'};
 const dupKey=e=>{const m=String(e&&(e.message||'')+' '+(e.details||'')).match(/constraint "([^"]+)"/);return m?m[1]:''};
 let lastErr=null;
 async function run(promise,okMsg){
@@ -965,6 +1050,7 @@ function subscribe(){
   const ch=sb.channel('app-locale-live');
   ['posts','answers','votes','place_reports','friendships','post_reactions','profiles','groups','group_members','group_posts'].forEach(t=>ch.on('postgres_changes',{event:'*',schema:'public',table:t},()=>reloadSoon()));
   ch.on('postgres_changes',{event:'*',schema:'public',table:'locations'},()=>reloadLocSoon());
+  if(DISC_OK)['discussions','discussion_replies'].forEach(t=>ch.on('postgres_changes',{event:'*',schema:'public',table:t},()=>discSoon()));
   ch.on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:'user_id=eq.'+myId},e=>{toast(String(e.new.body||'Nuovo avviso').slice(0,90));reloadSoon()});
   // V16: su iPhone, con l'app in secondo piano, la connessione in tempo reale si ferma e le novità arrivate
   // nel frattempo non vengono riinviate (test #44: il pin compariva solo dopo Esci e Accedi).
@@ -1052,6 +1138,15 @@ async function placeName(lat,lng){
   try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=16&accept-language=it`);const j=await r.json(),a=j.address||{};
     return geoCache[k]=[a.road||a.pedestrian||a.neighbourhood||a.suburb,a.city||a.town||a.village].filter(Boolean).join(', ')||'Posizione sulla mappa'}catch(e){return 'Posizione sulla mappa'}
 }
+/* V29: nome vero di un punto scelto sulla mappa: via o luogo e paese; in mezzo a un lago o nei campi il paese più vicino */
+async function pointName(lat,lng){
+  const ask=async z=>{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=${z}&accept-language=it`);return r.json()};
+  const town=a=>a.city||a.town||a.village||a.municipality||a.hamlet||a.county||'';
+  try{let j=await ask(17),a=j.address||{};
+    if(j.error||!Object.keys(a).length){j=await ask(10);a=j.address||{}}
+    const spotN=j.name||a.road||a.pedestrian||a.path||a.neighbourhood||a.suburb||'',t=town(a);
+    const n=[spotN!==t?spotN:'',t].filter(Boolean).join(', ');if(n)return n.slice(0,80)}catch(e){}
+  return'Punto a '+lat.toFixed(4)+', '+lng.toFixed(4)}
 function friendLocs(){return Object.entries(LOC).filter(([id])=>id!==myId).map(([id,l])=>({id,...l}))}
 
 /* ---------- nome utente: formato e disponibilità ---------- */
@@ -1244,12 +1339,15 @@ $('#avFile').addEventListener('change',async e=>{
 
 /* ---------- apertura da una notifica: #post=… o #tab=… ---------- */
 function routeHash(){
-  const h=location.hash,m=h.match(/post=([0-9a-f-]{36})/),t=h.match(/tab=(map|feed|groups|act|me)/),g=h.match(/group=([0-9a-f-]{36})/);
-  if(!m&&!t&&!g)return;
+  const h=location.hash,m=h.match(/post=([0-9a-f-]{36})/),t=h.match(/tab=(map|feed|friends|groups|act|me)/),g=h.match(/group=([0-9a-f-]{36})/),di=h.match(/disc=([0-9a-f-]{36})/),tg=h.match(/#tag=([^&]+)/);
+  if(!m&&!t&&!g&&!di&&!tg)return;
   history.replaceState(null,'',location.pathname+location.search);
   if(t)setTab(t[1]);
+  if(di){if(tab==='act'||tab==='me')setTab('disc');openDisc(di[1])}
+  if(tg)try{actions.discTag('',decodeURIComponent(tg[1]))}catch(e){}
   if(g){setTab('groups');if(GROUPS.some(x=>x.id===g[1]))openGroup(g[1]);else load().then(ok=>{if(ok){render();openGroup(g[1])}})}
-  if(m){if(db.posts.some(p=>p.id===m[1]))openThread(m[1]);else load().then(ok=>{if(ok){render();openThread(m[1])}})}
+  if(m){const go=()=>{if(db.posts.some(p=>p.id===m[1]))openThread(m[1]);else toast('Questo pin non è più disponibile')};
+    if(db.posts.some(p=>p.id===m[1]))go();else load().then(ok=>{if(ok){render();go()}})}
 }
 window.addEventListener('hashchange',()=>{if(myId)routeHash()});
 
@@ -1262,7 +1360,8 @@ function ago(t){const s=(now()-t)/1000;if(s<60)return'adesso';if(s<3600)return M
 function left(t){const m=(t-now())/M;return m<60?Math.max(1,Math.round(m))+' min':Math.round(m/60)+' h'}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2400)}
 // V19: un SOS (urgenza rossa) segnato Risolto da chi l'ha creato esce dalla mappa e dagli elenchi e va nello Storico
-const sosClosed=p=>p.type==='s'&&p.resolved; // V24: chiuso da chi l'ha creato o da SOS_CLOSE_N «risolto» (non più dopo 2 ore)
+// V29: vale anche per Domande e Notizie: chiuse da chi le ha scritte spariscono subito per tutti (prima restavano sulla mappa degli altri)
+const sosClosed=p=>!!p.resolved; // V24: chiuso da chi l'ha creato o da SOS_CLOSE_N «risolto» (non più dopo 2 ore)
 const alive=()=>db.posts.filter(p=>p.exp>now()&&!sosClosed(p));
 const meU=()=>({n:db.me.name||'Io',c:(PROF[myId]||{}).c||'#3150F5',a:(PROF[myId]||{}).a});
 const user=id=>id==='me'?meU():U[id]||PROF[id]||{n:'Utente',c:'#6b7785'};
@@ -1320,7 +1419,7 @@ const darkQ=matchMedia('(prefers-color-scheme: dark)');
 const STYLE_URL=()=>'https://tiles.openfreemap.org/styles/'+(darkQ.matches?'dark':'liberty');
 const RASTER_STYLE={version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:19,attribution:'© OpenStreetMap'}},layers:[{id:'osm',type:'raster',source:'osm'}]};
 const LASTPOS=(()=>{try{return JSON.parse(localStorage.getItem('applocale_lastpos')||'null')}catch(e){return null}})(); // V16
-const ml=new maplibregl.Map({container:'map',style:STYLE_URL(),center:LASTPOS?[LASTPOS.lng,LASTPOS.lat]:[9.6696,45.6983],zoom:LASTPOS?14:13,pitch:PREF.d3?50:0,maxPitch:70,
+const ml=new maplibregl.Map({container:'map',style:STYLE_URL(),center:LASTPOS?[LASTPOS.lng,LASTPOS.lat]:[9.6696,45.6983],zoom:11,pitch:PREF.d3?50:0,maxPitch:70,
   attributionControl:{compact:true},
   transformRequest:url=>url.startsWith(SB_URL+'/functions/v1/servizi')?{url,headers:{Authorization:'Bearer '+jwt,apikey:SB_KEY}}:{url}});
 let styleFails=0;
@@ -1407,7 +1506,7 @@ function setMe(lat,lng,acc,sim){
   if(!meMarker){meMarker=L.marker([lat,lng],{icon:meIcon,zIndexOffset:2000}).addTo(map);accCircle=L.circle([lat,lng],{radius:acc||30,color:'#1677ff',weight:1,fillOpacity:.08,interactive:false}).addTo(map)}
   else{meMarker.setLatLng([lat,lng]);accCircle.setLatLng([lat,lng])}
   accCircle.setRadius(sim?15:Math.min(acc||30,300));
-  if(!followed){followed=true;updatePad();ml.jumpTo({center:[lng,lat],zoom:Math.max(ml.getZoom(),15)});lastFollow={lat,lng}}
+  if(!followed){followed=true;updatePad();ml.jumpTo({center:[lng,lat],zoom:homeZ()});lastFollow={lat,lng}}
   // V16: la mappa segue la tua posizione (sopra il pannello) finché non la sposti a mano; ⊕ la fa ripartire
   else if(followMe&&tab==='map'&&(!lastFollow||dist(lastFollow,me)>6)){lastFollow={lat,lng};ml.easeTo({center:[lng,lat],duration:800})}
   syncFollowBtn();if(!sim){geoState='ok';renderGeoCard();checkInvite();try{localStorage.setItem('applocale_lastpos',JSON.stringify({lat:+lat.toFixed(3),lng:+lng.toFixed(3)}))}catch(e){}}
@@ -1441,6 +1540,7 @@ let geoOn=false;
 function startGeo(){if(geoOn||!('geolocation' in navigator))return;geoOn=true;
   geoWatch=navigator.geolocation.watchPosition(p=>{if(!goodFix(p.coords))return;geoDenied=false;gpsPos={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy};if(!simMode)setMe(gpsPos.lat,gpsPos.lng,gpsPos.acc)},
     e=>{if(me&&!simMode&&e.code!==1)return; // un singolo errore mentre la posizione c'è già: aspetto il prossimo aggiornamento
+      if(e.code===1&&!simMode&&me){me=null;gpsPos=null;lastLook=null;if(meMarker){meMarker.remove();accCircle.remove();meMarker=accCircle=null}setTimeout(render,0)} // V29: posizione tolta: i conteggi passano subito al centro della mappa
       geoDenied=true;geoState=e.code===1?'denied':e.code===3?'timeout':'unavailable';
       $('#placeName').textContent='Posizione non disponibile';$('#placeSub').textContent=geoState==='denied'?'Permesso non concesso':'Il GPS non risponde';renderGeoCard()},
     {enableHighAccuracy:true,maximumAge:10000,timeout:15000});
@@ -1492,6 +1592,8 @@ function updatePad(){if(tab!=='map'){return}const sh=$('#sheet').getBoundingClie
   const pd={top:Math.round(top),bottom:Math.round(side?0:Math.max(0,innerHeight-sh.top)),left:Math.round(side?sh.right:rail),right:0},cur=ml.getPadding();
   if(['top','bottom','left','right'].some(k=>Math.abs((cur[k]||0)-pd[k])>1))try{ml.setPadding(pd)}catch(e){}} // solo se cambia: setPadding ferma i movimenti in corso
 function syncFollowBtn(){const b=document.querySelector('[data-act="locate"]');if(b)b.classList.toggle('follow',followMe&&!!me)}
+// V29: senza posizione i conteggi seguono il centro della mappa mentre la sposti
+let cntT=null;ml.on('move',()=>{if(me||tab!=='map'||!myId||cntT)return;cntT=setTimeout(()=>{cntT=null;if(!me&&tab==='map')renderMapUi()},250)});
 ml.on('dragstart',e=>{if(e.originalEvent){followMe=false;syncFollowBtn()}});
 addEventListener('resize',()=>{sheetFit();updatePad()});
 (()=>{const sh=$('#sheet');let y0=null,moved=false,h0=0;
@@ -1510,12 +1612,24 @@ addEventListener('resize',()=>{sheetFit();updatePad()});
 })();
 map.on('click',e=>{if(pickMode){pickAt(e.latlng.lat,e.latlng.lng);return}if(simMode){setMe(e.latlng.lat,e.latlng.lng,15,true);return}
   if(selPin&&now()-selAt>350){selPin=null;renderMapUi();return} // V19: tocco sulla mappa vuota = chiudo la scheda del pin
-  if(now()-selAt<350||replayT)return;
-  // V25: tocco libero sulla mappa: compare «Chiedi qui» su quel punto (utile per un'uscita dell'autostrada o una zona fuori dai paesi)
-  if(tapAt){tapAskOff();return}tapAskOn(e.latlng.lat,e.latlng.lng)});
+  if(now()-lpAt<700)return;
+  if(tapAt)tapAskOff()});
+/* V29: «Chiedi qui» compare con una pressione lunga di mezzo secondo (prima bastava un tocco, anche per sbaglio); una nuova pressione lo sposta.
+   Su computer vale anche il tasto destro. */
+let lpT=null,lpAt=0,lpXY=null;
+const lpOff=()=>{clearTimeout(lpT);lpT=null};
+function lpStart(e){lpOff();if(pickMode||simMode||replayT||!myId)return;const o=e.originalEvent;
+  if(o.target&&o.target.closest&&o.target.closest('.mk'))return;if(o.touches?o.touches.length!==1:o.button!==0)return;
+  lpXY=e.point;const ll=e.lngLat;lpT=setTimeout(()=>{lpT=null;lpFire(ll)},500)}
+function lpFire(ll){lpAt=now();if(selPin){selPin=null;renderMapUi()}tapAskOn(ll.lat,ll.lng);try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
+const lpMove=e=>{if(lpT&&(!e.point||Math.hypot(e.point.x-lpXY.x,e.point.y-lpXY.y)>10))lpOff()};
+ml.on('touchstart',lpStart);ml.on('mousedown',lpStart);ml.on('touchmove',lpMove);ml.on('mousemove',lpMove);
+['touchend','touchcancel','mouseup','dragstart','zoomstart','rotatestart'].forEach(ev=>ml.on(ev,lpOff));
+ml.on('contextmenu',e=>{const o=e.originalEvent;if(o&&o.preventDefault)o.preventDefault();
+  if(!pickMode&&!simMode&&!replayT&&myId&&now()-lpAt>700&&!(o.target&&o.target.closest&&o.target.closest('.mk'))){lpOff();lpFire(e.lngLat)}});
 let tapAt=null,tapMk=null,tapT=null;
 function tapAskOn(lat,lng){tapAskOff();tapAt={lat,lng};
-  tapMk=L.marker([lat,lng],{icon:L.divIcon({className:'',html:'<div class="tapdot"></div><button class="tapask" aria-label="Chiedi a chi è in questo punto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Chiedi qui</button>',iconSize:[0,0]}),zIndexOffset:1500}).on('click',()=>actions.tapAsk()).addTo(map); // il tocco sul segno non arriva alla mappa
+  tapMk=L.marker([lat,lng],{icon:L.divIcon({className:'',html:'<div class="tapdot"></div><div class="tapwrap"><button class="tapask" aria-label="Chiedi a chi è in questo punto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Chiedi qui</button></div>',iconSize:[0,0]}),zIndexOffset:1500}).on('click',()=>actions.tapAsk()).addTo(map); // il tocco sul segno non arriva alla mappa
   tapT=setTimeout(tapAskOff,8000)}
 function tapAskOff(){clearTimeout(tapT);if(tapMk){try{tapMk.remove()}catch(e){}}tapMk=null;tapAt=null}
 
@@ -1530,12 +1644,13 @@ const isUrg=p=>!p.resolved&&p.type==='s'; // V21: il pallino Urgenti dipende dal
    contati entro 15 km (prima 3 km per «cose qui intorno» e nessun limite per gli urgenti). Il tocco filtra la Mappa su quel tipo
    e compare «Tutte»; si resta sempre sulla Mappa. typeView = null (tutti) | 'q' | 'n' | 's'. Il raggio degli avvisi è un'altra cosa. */
 let typeView=null;
-const NEAR_R=15000;
-const TORD=['q','n','s'],TCOL={q:'#2B6FE0',n:'#1F9D63',s:'#E5484D'};
+const NEAR_R=10000; // V29: 10 km (prima 15)
+const TORD=['q','n','s'],TCOL={q:'#F5B700',n:'#1F9D63',s:'#E5484D'};
 const TPL={q:['domanda','domande'],n:['notizia','notizie'],s:['SOS','SOS']},TPLT={q:'Domande',n:'Notizie',s:'SOS'};
 const tLbl=(t,n)=>n+' '+TPL[t][n===1?0:1];
 // V24: i miei pin non stanno sulla mia Mappa (sono in Profilo > I miei pin), tranne gli SOS: chi li ha creati li vede per chiuderli e rinnovarli
-const onMyMap=p=>p.by!=='me'||p.type==='s';
+// V29 (Giovanni, 15/12): tutti i miei pin si vedono, con il bordo blu; restano fuori da conteggi ed elenchi
+const onMyMap=()=>true;
 // pin contati nei pallini: quelli visibili sulla mappa entro 15 km dalla mia posizione (senza posizione: dal centro della mappa)
 function nearPins(){const c=me||(()=>{const x=ml.getCenter();return{lat:x.lat,lng:x.lng}})();
   return alive().filter(p=>p.by!=='me').map(p=>({...p,d:me?dist(me,p):null,dc:dist(c,p)})).filter(p=>p.dc<=NEAR_R)} // V25: anche il mio SOS fuori dai pallini (resta sulla mappa)
@@ -1562,9 +1677,9 @@ function renderMap(){
   live.filter(p=>!p.placeId).forEach(p=>{
     const isNew=!firstPins&&!pinSeen.has(p.id);pinSeen.add(p.id); // V16: un pin appena arrivato compare con un piccolo rimbalzo
     // V24: il cerchio della zona si vede solo sul pin toccato; colore per tipo (domanda blu, notizia verde, SOS rosso)
-    if(!p.resolved&&selPin===p.id)L.circle([p.lat,p.lng],{radius:p.radius,color:TCOL[p.type],weight:1.5,fillOpacity:.07,interactive:false}).addTo(layer);
+    if(!p.resolved&&selPin===p.id)L.circle([p.lat,p.lng],{radius:p.radius,color:TCOL[p.type],weight:2,fillOpacity:.16,interactive:false}).addTo(layer);
     const fresh=!p.resolved&&T-p.t<30*M,age=Math.min(1,Math.max(0,(T-p.t)/Math.max(1,p.exp-p.t))),op=p.resolved?.6:(1-.45*age).toFixed(2);
-    const ic=L.divIcon({className:'',html:`<div class="q-pin t-${p.type} ${selPin===p.id?'sel':''} ${isNew?'new':''} ${fresh?'fresh':''} ${!p.resolved&&age<.5?'glow':''} ${p.type==='s'?'sos':''} ${p.resolved?'res':''}" style="opacity:${op}">${p.resolved?'✓':p.type==='s'?'SOS':p.type==='n'?'!':'?'}</div>`,iconSize:[28,28],iconAnchor:[14,14]});
+    const ic=L.divIcon({className:'',html:`<div class="q-pin t-${p.type} ${selPin===p.id?'sel':''} ${isNew?'new':''} ${fresh?'fresh':''} ${!p.resolved&&age<.5?'glow':''} ${p.type==='s'?'sos':''} ${p.by==='me'?'mine':''} ${p.resolved?'res':''}" style="opacity:${op}">${p.resolved?'✓':p.type==='s'?'SOS':p.type==='n'?'!':'?'}</div>`,iconSize:[32,32],iconAnchor:[16,16]});
     keepMk('p:'+p.id,[p.lat,p.lng],ic,selPin===p.id?900:0,()=>pinTap(p.id));
   });
   if(spotSel)L.circle([spotSel.lat,spotSel.lng],{radius:spotR(spotSel),color:'#2f6fe4',weight:2,fillOpacity:.06,dashArray:'4 6',interactive:false}).addTo(layer); // V20
@@ -1611,16 +1726,18 @@ function postCard(p,full,act){
   return`<button class="card ${p.resolved?'res':''} ${isUrg(p)?'sos':''}" data-act="${act||'thread'}" data-id="${esc(p.id)}">${isUrg(p)?'<span class="sosdot" role="img" aria-label="SOS"></span>':''}
     <div class="who"><span class="who" data-act="profile" data-id="${esc(p.by)}">${av(p.by)}<span class="wn"><b>${esc(u.n)}</b><span class="meta">${esc(p.place)}, ${ago(p.t)}</span></span></span></div>
     <p class="ptxt">${fmtTxt(p.text,false)}</p>${p.photo?`<img class="pimg" src="${esc(p.photo)}" alt="Foto allegata" loading="lazy">`:''}
-    <div class="facts">${typeTags(p)}<span>${n} rispost${n===1?'a':'e'}</span>${p.confirms?`<span>${p.confirms===1?'1 conferma':p.confirms+' confermano'}</span>`:''}${p.votes?`<span>${p.votes===1?'1 utile':p.votes+' utili'}</span>`:''}${p.d!=null?`<span>a ${fmtD(p.d)} da te</span>`:''}${full&&!p.resolved?`<span>scade tra ${left(p.exp)}</span>`:''}</div></button>`;
+    <div class="facts">${typeTags(p)}<span>${n} rispost${n===1?'a':'e'}</span>${p.confirms?`<span>${p.confirms===1?'1 conferma':p.confirms+' confermano'}</span>`:''}${p.votes?`<span>${p.votes===1?'1 utile':p.votes+' utili'}</span>`:''}${p.d!=null?`<span>a ${fmtD(p.d)} da te</span>`:''}${full&&!p.resolved?`<span>scade tra ${left(p.exp)}</span>`:''}${full&&tab!=='map'&&p.lat!=null?`<span class="tomap" data-act="feedMap" data-id="${esc(p.id)}" role="button" tabindex="0" aria-label="Vedi sulla mappa">📍</span>`:''}</div></button>`;
 }
 /* V19: in Mappa il tocco su un pin mostra la sua scheda nel pannello (uno alla volta); nelle altre voci apre la domanda */
 function pinTap(id){if(mapF!=='map'){openThread(id);return}
   selPin=selPin===id?null:id;selAt=now();renderMapUi();if(sheetState()!=='min')setSheet('min');else setTimeout(updatePad,360)}
 function renderPinSel(){const p=selPin&&alive().find(x=>x.id===selPin);if(selPin&&!p)selPin=null;
   $('#sheet').classList.toggle('has-sel',mapF==='map'&&(!!p||!!spotSel));
-  setHTML($('#pinSel'),mapF==='map'&&p?`<button class="pinx" data-act="pinClose" aria-label="Chiudi la scheda del pin">×</button>`+postCard(withD([p])[0],true):mapF==='map'&&spotSel?spotCard():'')}
+  setHTML($('#pinSel'),mapF==='map'&&p?`<button class="pinx" data-act="pinClose" aria-label="Chiudi la scheda del pin">×</button>`+postCard(withD([p])[0],true)+(p.by==='me'&&!p.resolved?`<div class="acts quickres"><button class="ok" data-act="react" data-id="${esc(p.id)}" data-v="resolved">✓ Risolto</button><button data-act="thread" data-id="${esc(p.id)}">Apri</button></div>`:''):mapF==='map'&&spotSel?spotCard():'');
+  $('#sheet').classList.toggle('has-spot',mapF==='map'&&!p&&!!spotSel)}
 function renderMapUi(){
-  $('#sheet').classList.toggle('m-map',!typeView);
+  $('#sheet').classList.toggle('m-map',!typeView);$('#sheet').classList.toggle('typed',!!typeView);
+  if(modalKind!=='ask'&&modalKind!=='spot')dropSpotMk();
   renderMap();renderPinSel();
   const pls=withD(db.places).sort((a,b)=>(a.d??0)-(b.d??0));
   setHTML($('#placesRow'),pls.map(pl=>`<button class="pc" data-act="place" data-id="${pl.id}"><b>${esc(pl.name)}</b>${stHtml(pl)}<span class="meta">${pl.d!=null?fmtD(pl.d):esc(pl.cat)}</span></button>`).join(''));
@@ -1631,12 +1748,12 @@ function renderMapUi(){
   const near=nearPins().sort((a,b)=>b.t-a.t),nf=fl.filter(isLive).length,parts=[];
   // V25: niente più «Tutte»: i tre tipi restano sempre in alto; il tocco sul tipo scelto lo deseleziona
   TORD.forEach(t=>{const l=near.filter(p=>p.type===t),fresh=l.some(p=>!p.resolved&&now()-p.t<30*M),on=typeView===t;
-    parts.push(`<button class="tp t${t} ${on?'on':''} ${!l.length&&!on?'zero':''} ${fresh&&!on?'new':''}" data-act="typeOpen" data-id="${t}" aria-pressed="${on}" aria-label="${tLbl(t,l.length)} entro 15 km: ${on?'tocca di nuovo per vedere tutto':'mostra solo questo tipo'}"><i style="background:var(--t${t})"></i>${tLbl(t,l.length)}</button>`)});
+    parts.push(`<button class="tp t${t} ${on?'on':''} ${!l.length&&!on?'zero':''} ${fresh&&!on?'new':''}" data-act="typeOpen" data-id="${t}" aria-pressed="${on}" aria-label="${tLbl(t,l.length)} entro 10 km: ${on?'tocca di nuovo per vedere tutto':'mostra solo questo tipo'}"><i style="background:var(--t${t})"></i>${tLbl(t,l.length)}</button>`)});
   if(nf&&!typeView)parts.push(`<button data-act="tab" data-id="friends"><i style="background:var(--calm)"></i>${nf} amic${nf===1?'o':'i'} live</button>`);
   setHTML($('#pulse'),parts.join(''));
   // alzando la tendina: l'elenco di quello che è contato nei pallini (del tipo scelto, se c'è un filtro)
   const list=typeView?near.filter(p=>p.type===typeView):near;
-  $('#listT').textContent=typeView?TPLT[typeView]:'Entro 15 km';
+  $('#listT').textContent=typeView?TPLT[typeView]:'Entro 10 km';
   $('#count').textContent=list.length+(list.length===1?' attivo':' attivi');
   setHTML($('#urgBox'),'');
   // V24: di base nella tendina non c'è altro (tolte le novità e l'invito «Sei qui: puoi rispondere tu»; il codice resta per riattivarli)
@@ -1644,23 +1761,26 @@ function renderMapUi(){
   const tc=$('#trfChip');if(tc){tc.classList.toggle('on',!!PREF.traffic);tc.setAttribute('aria-checked',!!PREF.traffic)}
   document.body.classList.toggle('m-map',tab==='map'&&!typeView);
   sheetFit();renderInvite();
-  setHTML($('#list'),list.length?list.map(p=>postCard(p,false,'pinGo')).join(''):`<p class="empty">${typeView?'Nessun pin di questo tipo entro 15 km.':'Niente entro 15 km per ora.'}</p>`);
+  setHTML($('#list'),list.length?list.map(p=>postCard(p,false,'pinGo')).join(''):`<p class="empty">${typeView?'Nessun pin di questo tipo entro 10 km.':'Niente entro 10 km per ora.'}</p>`);
 }
 
 /* ---------- viste ---------- */
-let tab='map',feedF='new',feedCat='';
+let tab='map',feedF='new';
 function setTab(t){tab=t;if(t!=='map')document.body.classList.remove('m-map');document.body.classList.toggle('on-map',t==='map');
   if(t==='map')requestAnimationFrame(()=>{sheetFit();updatePad()});
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===(t==='disc'?'map':t)));
   $('#mapUi').classList.toggle('hide',t!=='map');
-  ['feed','friends','groups','act','me'].forEach(v=>$('#v-'+v).classList.toggle('hide',v!==t));
+  ['feed','friends','groups','disc','act','me'].forEach(v=>$('#v-'+v).classList.toggle('hide',v!==t));
   render();
 }
 /* V22: un tocco su Mappa nella barra in basso porta sempre alla vista iniziale: mappa e tendina ridotta */
 function goMap(){mapF='map';urgView=false;typeView=null;selPin=null;spotSel=null;tapAskOff();if(tab!=='map')setTab('map');renderMapUi();setSheet('min');requestAnimationFrame(()=>{sheetFit();updatePad();homeView()})}
-/* V25: vista iniziale della mappa: zoom di partenza (15) centrata sulla mia posizione, per vedere i pin intorno */
-const HOME_Z=15;
-function homeView(){if(!me)return;followMe=true;syncFollowBtn();lastFollow={...me};setTimeout(()=>{updatePad();ml.easeTo({center:[me.lng,me.lat],zoom:HOME_Z,duration:650})},360)}
+/* V25: vista iniziale della mappa: zoom di partenza centrato sulla mia posizione, per vedere i pin intorno */
+// V29: circa 5 km intorno a te (zoom calcolato sulla parte visibile della mappa: cambia tra telefono e computer)
+const HOME_M=5000;
+function homeZ(){const pd=ml.getPadding(),lat=(me||ml.getCenter()).lat,w=Math.max(160,Math.min(innerWidth-(pd.left||0)-(pd.right||0),innerHeight-(pd.top||0)-(pd.bottom||0)));
+  return Math.max(9,Math.min(14,Math.log2(40075016.7*Math.cos(lat*Math.PI/180)*w/(512*HOME_M*2))))}
+function homeView(){if(!me)return;followMe=true;syncFollowBtn();lastFollow={...me};setTimeout(()=>{updatePad();ml.easeTo({center:[me.lng,me.lat],zoom:homeZ(),duration:650})},360)}
 /* V22: campanella (era la voce Attività). Il contatore conta gli avvisi non letti arrivati dopo l'ultimo tocco sulla campanella:
    un tocco lo azzera; nell'elenco ogni avviso diventa letto solo quando lo apri, ma gli altri non fanno risalire il contatore. */
 let bellSeen=0,bellFor=null;
@@ -1678,40 +1798,50 @@ function render(){
   if(tab==='feed')renderFeed();
   if(tab==='friends')renderFriends();
   if(tab==='groups')renderGroups();
+  if(tab==='disc')renderDisc();
   if(tab==='act')renderAct();
-  if(tab==='me'){renderMe();bindPeopleSearch()}
+  if(tab==='me'){renderMe()}
 }
 let feedUrg=false,friendsUrg=false,friendsQ='';
 /* V24: Feed e Amici uniformati alla Mappa. In alto lo stesso raggruppamento per tipo (Tutte · domande · notizie · SOS, al tocco
    il filtro); le sottocategorie non sono più tutte in evidenza: si aprono sotto «Filtra» (il contenuto di Filtra si potrà articolare). */
-let feedType=null,friendsType=null,feedFilt=false,friendsFilt=false,friendsCat='',friendsF='new';
+/* V29 (prova V25, B4 e B5): tipo + ordine + categorie insieme, uguali in Feed e Amici. Stato iniziale a ogni tocco su Feed/Amici in basso
+   o tirando giù l'elenco: nessun tipo scelto (si vede tutto), «Più recenti», nessuna categoria. L'ordine è uno alla volta; le categorie anche più di una. */
+let feedType=null,friendsType=null,feedFilt=false,friendsFilt=false,friendsF='new',feedCats=new Set(),friendsCats=new Set();
+function listReset(t){if(t==='feed'){feedType=null;feedFilt=false;feedF='new';feedCats.clear()}
+  if(t==='friends'){friendsType=null;friendsFilt=false;friendsF='new';friendsCats.clear();friendsQ='';const q=$('#fQ');if(q)q.value=''}
+  const v=$('#v-'+t);if(v){v.scrollTop=0;v.querySelectorAll('.chips,.typerow').forEach(c=>c.scrollLeft=0)}}
+const ORDERS=[['new','Più recenti'],['near','Vicino a me'],['zones','Le mie zone'],['hot','Popolari'],['follow','Seguiti'],['hist','Storico']];
+const catPass=(p,set)=>!set.size||(p.cats||[]).some(c=>set.has(c));
+function inOrder(list,o){list=list.slice().sort((a,b)=>b.t-a.t);
+  if(o==='near')list.sort((a,b)=>(a.d??9e9)-(b.d??9e9));
+  if(o==='hot')list.sort((a,b)=>(b.votes+b.answers.length*2)-(a.votes+a.answers.length*2));
+  if(o==='follow')list=list.filter(p=>p.follow);
+  if(o==='zones')list=list.filter(inZones);
+  return list}
+const orderRow=(cur,act)=>`<div class="chips" role="group" aria-label="Ordine">${ORDERS.map(([k,l])=>`<button class="chip ${cur===k?'on':''}" data-act="${act}" data-id="${k}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`;
 function typeRow(list,cur,act){
   // V25: niente «Tutte» e niente numeri: tre tipi fissi, il tocco sceglie un tipo e un secondo tocco lo toglie
   const b=[];
   TORD.forEach(t=>{const l=list.filter(p=>p.type===t),fresh=l.some(p=>!p.resolved&&now()-p.t<30*M),on=cur===t;
     b.push(`<button class="t${t} ${on?'on':''} ${fresh&&!on?'new':''}" data-act="${act}" data-id="${t}" aria-pressed="${on}" aria-label="${TPLT[t]}${on?': tocca di nuovo per vedere tutto':''}"><i></i>${TPLT[t]}</button>`)});
   return`<div class="typerow" role="group" aria-label="Tipo">${b.join('')}</div>`}
-const filtBtn=(on,cat,act)=>`<button class="chip filt ${on||cat?'on':''}" data-act="${act}" aria-expanded="${on}">Filtra${cat?': '+esc(CATS[cat]):''} ${on?'▴':'▾'}</button>`;
-const filtBox=(on,cat,act)=>on?`<div class="filtbox"><div class="ft">Categorie</div><div class="chips"><button class="chip ${!cat?'on':''}" data-act="${act}" data-id="">Tutte</button>${Object.entries(CATS).map(([k,l])=>`<button class="chip ${cat===k?'on':''}" data-act="${act}" data-id="${k}">${l}</button>`).join('')}</div></div>`:'';
+const filtRow=(open,set,act,catAct)=>`<button class="chip filt ${set.size?'on':''}" data-act="${act}" aria-expanded="${open}">Filtra per categorie${set.size?' · '+set.size:''} ${open?'▴':'▾'}</button>`+
+  (open?`<div class="filtbox"><div class="chips wrap">${Object.entries(CATS).map(([k,l])=>`<button class="chip ${set.has(k)?'on':''}" data-act="${catAct}" data-id="${k}" aria-pressed="${set.has(k)}">${l}</button>`).join('')}</div></div>`:'');
 /* V25: ridisegnando Feed e Amici le righe di scelte (tipi, Filtra, categorie) restano dove le avevi fatte scorrere */
 function keepX(box,fn){const sx=box?[...box.querySelectorAll('.chips,.typerow')].map(c=>c.scrollLeft):[];fn();
   if(box)box.querySelectorAll('.chips,.typerow').forEach((c,i)=>{if(sx[i])c.scrollLeft=sx[i]})}
 function renderFeed(){keepX($('#v-feed'),renderFeed0)}
 function renderFeed0(){
   // V22: Feed = i pin degli altri (pubblici, degli amici e gli SOS), dal più recente; i tuoi pin stanno nel Profilo. Gli SOS hanno il bollino rosso.
-  let list=withD(alive()).filter(p=>p.by!=='me'&&(p.vis!=='friends'||isFriend(p.by))).sort((a,b)=>b.t-a.t);
-  if(feedF==='near')list.sort((a,b)=>(a.d??0)-(b.d??0));
-  if(feedF==='hot')list.sort((a,b)=>(b.votes+b.answers.length*2)-(a.votes+a.answers.length*2));
-  if(feedF==='follow')list=list.filter(p=>p.follow);
-  if(feedF==='zones')list=list.filter(inZones).sort((a,b)=>b.t-a.t);
-  if(feedCat)list=list.filter(p=>(p.cats||[]).includes(feedCat));
-  const all=list;if(feedType)list=list.filter(p=>p.type===feedType);
-  const F=[['new','Più recenti'],['near','Vicino a me'],['zones','Le mie zone'],['hot','Popolari'],['follow','Seguiti'],['hist','Storico']];
+  const base=withD(alive()).filter(p=>p.by!=='me'&&(p.vis!=='friends'||isFriend(p.by)));
+  const all=inOrder(base,feedF).filter(p=>catPass(p,feedCats)),list=feedType?all.filter(p=>p.type===feedType):all;
   setHTML($('#v-feed'),`<h1>Feed</h1><p class="sub">${ZONES.length?'Cosa pubblicano gli altri vicino a te e in '+esc(ZONES.map(z=>z.name).join(', ')):'Cosa pubblicano gli altri, dal più recente. Segui le tue zone da Profilo.'}</p>
-  ${feedF==='hist'?'':typeRow(all,feedType,'feedType')}
-  <div class="chips">${filtBtn(feedFilt,feedCat,'feedFilt')}${F.map(([k,l])=>`<button class="chip ${feedF===k?'on':''}" data-act="feedF" data-id="${k}">${l}</button>`).join('')}</div>
-  ${filtBox(feedFilt,feedCat,'feedCat')}
-  ${feedF==='hist'?histHtml():list.length?list.map(p=>postCard(p,true)).join(''):feedF==='zones'&&!ZONES.length?'<p class="empty">Non segui ancora nessuna zona. <a href="#" data-act="zoneNew">Segui la zona dove sei</a></p>':feedType?`<p class="empty">Nessun${feedType==='s'?' SOS aperto':feedType==='n'?'a notizia':'a domanda'} qui. <a href="#" data-act="feedType" data-id="">Mostra tutto</a></p>`:'<p class="empty">Niente qui per ora. Prova un altro filtro.</p>'}
+  ${viewSw(feedView,'feedView','Pin','Discussioni')}
+  ${feedView==='disc'&&DISC_OK?feedDisc():`${typeRow(feedF==='hist'?[]:all,feedType,'feedType')}
+  ${orderRow(feedF,'feedF')}
+  ${filtRow(feedFilt,feedCats,'feedFilt','feedCat')}
+  <div class="plist">${feedF==='hist'?histHtml(feedType,feedCats,()=>true,'feedF'):list.length?list.map(p=>postCard(p,true)).join(''):feedF==='zones'&&!ZONES.length?'<p class="empty">Non segui ancora nessuna zona. <a href="#" data-act="zoneNew">Segui la zona dove sei</a></p>':feedType||feedCats.size||feedF!=='new'?'<p class="empty">Niente con questi filtri. <a href="#" data-act="listReset" data-id="feed">Mostra tutto</a></p>':'<p class="empty">Niente qui per ora.</p>'}</div>`}
   ${showDemo()?'<p class="demo">“Esempio” indica le conversazioni demo; le altre sono vostre.</p>':''}`);
 }
 /* V22: Amici è una pagina in basso: i tuoi amici (tocco = profilo) e tutti i loro pin, SOS compresi, dal più recente; gli SOS hanno il bollino rosso.
@@ -1719,30 +1849,37 @@ function renderFeed0(){
 function renderFriends(){keepX($('#v-friends'),renderFriends0)}
 function renderFriends0(){
   if(!$('#fQ')){
-    setHTML($('#v-friends'),`<h1>Amici</h1><p class="sub">Le persone che conosci e i loro pin</p>
-      <div class="pgsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="fQ" autocomplete="off" enterkeyhint="search" placeholder="Cerca amici o i loro pin" aria-label="Cerca"></div>
-      <div id="fUrg"></div><div id="fPeople"></div><div id="fPins"></div>`);
+    $('#v-friends')._h=null;setHTML($('#v-friends'),`<h1>Amici</h1><p class="sub">Le persone che conosci e i loro pin</p>
+      <div class="pgsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="fQ" autocomplete="off" enterkeyhint="search" placeholder="Cerca persone per nome o @nome utente, o un pin" aria-label="Cerca persone o pin degli amici"></div>
+      <div id="fReq"></div><div id="fPeople"></div><div id="fNew"></div><div id="fUrg"></div><div id="fPins"></div>`);
     $('#fQ').addEventListener('input',e=>{friendsQ=e.target.value;renderFriends()});
   }
-  const q=friendsQ;
-  const fp=myFriends().filter(id=>{const u=user(id);return !q||norm(u.n+' '+(u.u||'')).includes(norm(q))});
-  let pins=withD(alive()).filter(friendPass).filter(p=>!q||pgMatch(p,q)).sort((a,b)=>b.t-a.t);
-  if(friendsF==='near')pins.sort((a,b)=>(a.d??0)-(b.d??0));
-  if(friendsF==='hot')pins.sort((a,b)=>(b.votes+b.answers.length*2)-(a.votes+a.answers.length*2));
-  if(friendsF==='follow')pins=pins.filter(p=>p.follow);
-  if(friendsCat)pins=pins.filter(p=>(p.cats||[]).includes(friendsCat));
+  const q=friendsQ.trim(),nq=norm(q.replace(/^@/,'')),hit=id=>{const u=user(id);return !nq||norm(u.n+' '+(u.u||'')).includes(nq)};
+  const fp=myFriends().filter(hit);
+  // V29: richieste di amicizia in alto (prima erano nel Profilo)
+  const demoF=showDemo()?Object.entries(db.friends):[],pend=FR.filter(f=>f.status==='pending').sort((a,b)=>b.incoming-a.incoming);
+  const reqRow=f=>`<div class="row"><div class="pick" data-act="profile" data-id="${esc(f.other)}">${av(f.other)}<div><b>${esc(user(f.other).n)}</b><div class="meta">${f.incoming?'Vuole essere tuo amico':'Richiesta inviata'}</div></div></div>
+    ${f.incoming?`<button class="small pri" data-act="rfAccept" data-id="${f.id}">Accetta</button><button class="small sec" data-act="rfDel" data-id="${f.id}">No</button>`:`<button class="small sec" data-act="rfDel" data-id="${f.id}">Annulla</button>`}</div>`;
+  const demoReq=demoF.filter(([,s])=>s!=='friend').map(([k,s])=>`<div class="row">${av(k)}<div><b>${esc(U[k].n)}</b> <span class="tag cat">Esempio</span><div class="meta">${s==='request'?'Vuole essere tua amica':'Richiesta inviata'}</div></div>${s==='request'?`<button class="small pri" data-act="fAccept" data-id="${k}">Accetta</button><button class="small sec" data-act="fDecline" data-id="${k}">No</button>`:''}</div>`).join('');
+  setHTML($('#fReq'),pend.length||demoReq?`<div class="sec-t">Richieste di amicizia</div><div class="box2">${pend.map(reqRow).join('')}${demoReq}</div>`:'');
+  // V29: ricerca dei profili: chiunque nell'app, per nome o nome utente
+  const known=new Set(FR.map(f=>f.other)),people=nq.length>=2?Object.keys(PROF).filter(id=>id!==myId&&!known.has(id)&&!blockedSet().has(id)&&hit(id)).slice(0,20):[];
+  setHTML($('#fNew'),nq.length>=2?`<div class="sec-t">Altre persone</div>`+(people.length?`<div class="box2">${people.map(id=>`<div class="row"><div class="pick" data-act="profile" data-id="${id}">${av(id)}<div><b>${esc(user(id).n)}</b><div class="meta">${PROF[id].u?'@'+esc(PROF[id].u):'Membro del prototipo'}</div></div></div><button class="small pri" data-act="rfAdd" data-id="${id}">Aggiungi</button></div>`).join('')}</div>`:'<p class="empty">Nessun’altra persona con questo nome.</p>'):'');
+  const pins=inOrder(withD(alive()).filter(friendPass).filter(p=>!q||pgMatch(p,q)),friendsF).filter(p=>catPass(p,friendsCats));
   const list=friendsType?pins.filter(p=>p.type===friendsType):pins;
-  const FF=[['new','Più recenti'],['near','Vicino a me'],['hot','Popolari'],['follow','Seguiti']]; // V25: come nel Feed
-  setHTML($('#fUrg'),typeRow(pins,friendsType,'friendsType')+`<div class="chips">${filtBtn(friendsFilt,friendsCat,'friendsFilt')}${FF.map(([k,l])=>`<button class="chip ${friendsF===k?'on':''}" data-act="friendsF" data-id="${k}">${l}</button>`).join('')}</div>`+filtBox(friendsFilt,friendsCat,'friendsCat'));
   setHTML($('#fPeople'),fp.length?`<div class="sec-t">${q?'Amici trovati':'I tuoi amici'} <span class="meta" style="font-weight:400">${fp.length}</span></div><div class="fpeople">${fp.map(id=>`<button data-act="profile" data-id="${esc(id)}">${av(id)}<span><b>${esc(user(id).n)}</b>${user(id).u?`<small>@${esc(user(id).u)}</small>`:''}</span><span class="meta">›</span></button>`).join('')}</div>`:
-    q?'':'<p class="empty">Non hai ancora amici. Aggiungili dal Profilo.</p>');
-  setHTML($('#fPins'),`<div class="sec-t">Pin degli amici</div>`+(list.length?list.map(p=>postCard(p,true)).join(''):
-    `<p class="empty">${q?'Nessun pin trovato per “'+esc(q)+'”.':friendsType==='s'?'Nessun SOS aperto tra i tuoi amici.':friendsType||friendsCat?'Nessun pin con questo filtro tra i tuoi amici.':'I tuoi amici non hanno domande o notizie attive.'}</p>`));
+    q?'':'<p class="empty">Non hai ancora amici. Cercali qui sopra per nome o nome utente.</p>');
+  if(friendsView==='disc'&&DISC_OK){setHTML($('#fUrg'),viewSw('disc','friendsView','Pin','Discussioni')+dOrder(friendsDF,'friendsDF',[['new','Recenti'],['hot','Popolari']]));setHTML($('#fPins'),friendsDisc(q));return}
+  setHTML($('#fUrg'),(viewSw('pin','friendsView','Pin','Discussioni')||`<div class="sec-t">Pin degli amici</div>`)+typeRow(friendsF==='hist'?[]:pins,friendsType,'friendsType')+orderRow(friendsF,'friendsF')+filtRow(friendsFilt,friendsCats,'friendsFilt','friendsCat'));
+  setHTML($('#fPins'),friendsF==='hist'?histHtml(friendsType,friendsCats,p=>p.by!=='me'&&isFriend(p.by),'friendsF'):list.length?list.map(p=>postCard(p,true)).join(''):
+    `<p class="empty">${q?'Nessun pin trovato per “'+esc(q)+'”.':friendsType||friendsCats.size||friendsF!=='new'?'Niente con questi filtri. <a href="#" data-act="listReset" data-id="friends">Mostra tutto</a>':'I tuoi amici non hanno domande o notizie attive.'}</p>`);
 }
-function histHtml(){if(HIST==null)return'<p class="meta" style="margin-top:12px">Carico lo storico…</p>';
-  if(HIST==='err')return'<p class="empty">Storico non disponibile ora. <a href="#" data-act="feedF" data-id="hist">Riprova</a></p>';
-  const l=HIST.filter(p=>!feedCat||(p.cats||[]).includes(feedCat));
-  return`<p class="meta" style="margin:10px 0 4px">Domande e notizie chiuse o scadute negli ultimi 30 giorni. Si possono leggere, non più commentare.</p>`+(l.length?`<div class="card" style="padding:4px 12px">${l.map(histRow).join('')}</div>`:'<p class="empty">Ancora niente nello storico.</p>')}
+// V29: Storico diviso per tipo (Domande, Notizie, SOS) e per categorie
+function histHtml(type,cats,pass,act){if(HIST==null)return'<p class="meta" style="margin-top:12px">Carico lo storico…</p>';
+  if(HIST==='err')return`<p class="empty">Storico non disponibile ora. <a href="#" data-act="histRetry">Riprova</a></p>`;
+  const l=HIST.filter(p=>pass(p)&&(!type||p.type===type)&&catPass(p,cats));
+  return`<p class="meta" style="margin:10px 0 4px">Pin chiusi o scaduti negli ultimi ${HIST_DAYS} giorni. Si possono leggere, non più commentare.</p>`+
+    (l.length?(type?[type]:TORD).map(t=>{const x=l.filter(p=>p.type===t);return x.length?`<div class="sec-t">${TPLT[t]} <span class="meta" style="font-weight:400">${x.length}</span></div><div class="card" style="padding:4px 12px">${x.map(histRow).join('')}</div>`:''}).join(''):'<p class="empty">Niente nello storico con questi filtri.</p>')}
 const GCOL=['#2f6fe4','#30a46c','#e5484d','#f76b15','#8e4ec6','#12a594'];
 const gMembers=id=>GMEM.filter(m=>m.group_id===id);
 const amIn=id=>GMEM.some(m=>m.group_id===id&&m.user_id===myId);
@@ -1791,7 +1928,7 @@ function renderGroups(){
 function topicHtml(x,full){
   const mine=x.author_id===myId,g=GROUPS.find(y=>y.id===x.group_id),m=TMETA[x.id],nr=m?m.replies:gReplies(x.id).length,lr=m?m.last:x.t;
   return`<div class="ans ${full?'':'gpost'}" ${full?'':`data-act="gTopic" data-id="${x.id}"`}><div class="who"><span class="who" data-act="profile" data-id="${esc(gby(x))}">${av(gby(x))}<b>${esc(user(gby(x)).n)}</b></span><span class="meta">${ago(x.t)}</span></div>
-    <p>${fmtTxt(x.body,full)}</p>${x.photo_url?`<img class="aimg" src="${esc(x.photo_url)}" alt="Foto" loading="lazy">`:''}
+    <p class="utxt">${fmtTxt(x.body,full)}</p>${x.photo_url?`<img class="aimg" src="${esc(x.photo_url)}" alt="Foto" loading="lazy">`:''}
     ${full?`<div class="acts">${mine||(g&&amOwner(g.id))?`<button class="red" data-act="gDel" data-id="${x.id}">Elimina</button>`:''}${!mine?`<button data-act="flag" data-id="group_post" data-v="${x.id}">Segnala</button>`:''}</div>`:`<div class="meta">${nr?nr+' rispost'+(nr===1?'a':'e')+', ultima '+ago(lr):'Nessuna risposta, tocca per rispondere'}</div>`}</div>`;
 }
 function openGroup(id,cached){
@@ -1864,8 +2001,8 @@ const showDemo=()=>!!(db.me&&db.me.demo);
 // nessun pallino (prima entrambi avevano un pallino, grigio o blu, e non era chiaro). Per le domande, accanto
 // alla distanza scritta nell'avviso (da dove eri in quel momento) c'è la distanza di adesso, la stessa della mappa.
 function nRow(n){const p=n.post&&db.posts.find(x=>x.id===n.post),dNow=p&&me?' · ora sei a '+fmtD(dist(me,p)):'';
-  return`<div class="nrow ${n.read?'':'unread'}" data-n="${n.id}" ${n.post?`data-act="thread" data-id="${n.post}"`:n.group?`data-act="group" data-id="${n.group}"`:n.tab?`data-act="tab" data-id="${n.tab}"`:''}>
-    <span class="ndot" aria-hidden="true"></span><div class="ntx"><div class="nt">${esc(n.text)}</div><div class="meta">${ago(n.t)}${dNow}${n.read?'':' · <b class="nnew">nuovo</b>'}</div></div></div>`}
+  return`<div class="nrow ${n.read?'':'unread'} ${n.disc&&DF.has(n.disc)&&!DF.get(n.disc)?'canmute':''}" data-n="${n.id}" ${n.post?`data-act="thread" data-id="${n.post}"`:n.disc?`data-act="disc" data-id="${n.disc}"`:n.group?`data-act="group" data-id="${n.group}"`:n.tab?`data-act="tab" data-id="${n.tab}"`:''}>
+    <span class="ndot" aria-hidden="true"></span><div class="ntx"><div class="nt">${esc(n.text)}</div><div class="meta">${ago(n.t)}${dNow}${n.read?'':' · <b class="nnew">nuovo</b>'}</div></div>${n.disc&&DF.has(n.disc)&&!DF.get(n.disc)?`<button class="nmute" data-act="dMute" data-id="${n.disc}">Silenzia</button>`:''}</div>`}
 function renderAct(){
   clearBadge();
   const all=allN().sort((a,b)=>b.t-a.t),nu=all.filter(n=>!n.read),old=all.filter(n=>n.read);
@@ -1875,40 +2012,25 @@ function renderAct(){
     ${nu.length?`<div class="nhead"><b>Nuovi</b><span>${nu.length}</span><button class="link" data-act="readAll">Segna tutti come letti</button></div><div class="box2">${nu.map(nRow).join('')}</div>`:''}
     ${old.length?`<div class="nhead"><b>Già visti</b></div><div class="box2 seen">${old.slice(0,40).map(nRow).join('')}</div>`:''}`);
 }
-function bindPeopleSearch(){const q=$('#peopleQ');if(!q)return;q.oninput=()=>{const v=q.value.trim().toLowerCase().replace(/^@/,'');
-  document.querySelectorAll('#peopleBox .row').forEach(r=>r.classList.toggle('hide',!!v&&!r.dataset.q.includes(v)))}}
 function renderMe(){
   if(meView==='settings'){renderSettings();return}
   const mineQ=db.posts.filter(p=>p.by==='me').length,mineA=db.posts.reduce((s,p)=>s+p.answers.filter(a=>a.by==='me').length,0);
   const pts=myPoints(),lvl=pts>=100?'Esperto di zona':pts>=30?'Informatore':'Nuovo arrivato';
   const fr=showDemo()?Object.entries(db.friends):[];
-  const sugg=showDemo()?Object.keys(U).filter(k=>!db.friends[k]).slice(0,3):[];
-  const known=new Set(FR.map(f=>f.other)),people=Object.keys(PROF).filter(id=>id!==myId&&!known.has(id));
   const nFriends=fr.filter(f=>f[1]==='friend').length+FR.filter(f=>f.status==='accepted').length;
   const mineP=withD(alive()).filter(p=>p.by==='me').sort((a,b)=>b.t-a.t); // V22: i miei pin non stanno nel Feed ma qui
   const mineGone=db.posts.filter(p=>p.by==='me'&&p.exp<=now()&&canRenew(p)).sort((a,b)=>b.exp-a.exp); // V24: SOS scaduti ancora rinnovabili
-  const ex=' <span class="tag cat">Esempio</span>';
-  const frRow=f=>`<div class="row"><div class="pick" data-act="profile" data-id="${f.other}">${av(f.other)}<div><b>${esc(user(f.other).n)}</b><div class="meta">${f.status==='accepted'?(LOC[f.other]?(isLive(LOC[f.other])?'Posizione live':'Ultima posizione '+ago(LOC[f.other].t)):(PROF[f.other]||{}).u?'@'+esc(PROF[f.other].u):'Amico'):f.incoming?'Vuole essere tuo amico':'Richiesta inviata'}</div></div></div>
-      ${f.status==='accepted'?`<button class="small sec" data-act="rfDel" data-id="${f.id}">Rimuovi</button>`:f.incoming?`<button class="small pri" data-act="rfAccept" data-id="${f.id}">Accetta</button><button class="small sec" data-act="rfDel" data-id="${f.id}">No</button>`:`<button class="small sec" data-act="rfDel" data-id="${f.id}">Annulla</button>`}</div>`;
-  const sw=(k,on)=>`<button class="sw ${on?'on':''}" data-act="toggle" data-id="${k}" role="switch" aria-checked="${on}" aria-label="${k}"></button>`;
-  const seg=(k,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button class="${String(db.me[k])===v?'on':''}" data-act="set" data-id="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
+  const nReq=FR.filter(f=>f.incoming&&f.status==='pending').length+fr.filter(f=>f[1]==='request').length;
   setHTML($('#v-me'),`<div class="hero-me"><div class="avwrap">${av('me','lg')}<label for="avFile" aria-label="Cambia la foto profilo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></label></div>
       <div><button class="namebtn" data-act="editName" aria-label="Cambia il nome"><h1>${esc(db.me.name||'Io')}</h1></button><div class="handle">${(PROF[myId]||{}).u?'@'+esc(PROF[myId].u):''}</div><div class="meta">${lvl}, ${pts} punti</div></div></div>
     <div class="stats"><div><b>${mineQ}</b><span class="meta">Domande</span></div><div><b>${mineA}</b><span class="meta">Risposte</span></div><div><b>${nFriends}</b><span class="meta">Amici</span></div></div>
     <p class="meta">Guadagni punti quando rispondi da vicino e la tua risposta è votata utile. I punti danno più peso alle tue risposte.</p>
-    <div class="sec-t">I miei pin <span class="meta" style="font-weight:400;text-transform:none">· ${mineP.length} attiv${mineP.length===1?'o':'i'}</span></div>
+    ${viewSw(meList,'meList','I miei pin','Le mie discussioni')}
+    ${meList==='disc'&&DISC_OK?myDisc():`<div class="sec-t">I miei pin <span class="meta" style="font-weight:400;text-transform:none">· ${mineP.length} attiv${mineP.length===1?'o':'i'}</span></div>
     ${mineGone.length?`<p class="meta" style="margin:4px 0 8px">SOS scaduti da poco: confermando entro 12 ore ricompaiono con risposte e conferme.</p>`+mineGone.map(p=>`<div class="gonewrap">${postCard(p,false)}${renewHtml(p)}</div>`).join(''):''}
-    ${mineP.length?mineP.map(p=>postCard(p,true)+renewHtml(p)).join(''):mineGone.length?'':'<p class="meta">Non hai pin attivi. Quelli chiusi o scaduti sono nello Storico del Feed.</p>'}
+    ${mineP.length?mineP.map(p=>postCard(p,true)+renewHtml(p)).join(''):mineGone.length?'':'<p class="meta">Non hai pin attivi. Quelli chiusi o scaduti sono nello Storico del Feed.</p>'}`}
 
-    <div class="sec-t">Amici</div>
-    <div class="box2">${FR.slice().sort((a,b)=>(b.incoming&&b.status==='pending')-(a.incoming&&a.status==='pending')).map(frRow).join('')}${fr.map(([k,s])=>`<div class="row">${av(k)}<div><b>${esc(U[k].n)}</b>${ex}<div class="meta">${s==='friend'?(U[k].b||U[k].rep+' punti'):'Vuole essere tua amica'}</div></div>
-      ${s==='request'?`<button class="small pri" data-act="fAccept" data-id="${k}">Accetta</button><button class="small sec" data-act="fDecline" data-id="${k}">No</button>`:s==='sent'?'<span class="meta">Richiesta inviata</span>':`<button class="small sec" data-act="fRemove" data-id="${k}">Rimuovi</button>`}</div>`).join('')}</div>
-    <div class="sec-t">Persone nell'app</div>
-    ${people.length>3?'<input id="peopleQ" class="qbox" type="search" placeholder="Cerca per nome o @nome utente" autocomplete="off">':''}
-    <div class="box2" id="peopleBox">${people.length?people.map(id=>`<div class="row" data-q="${esc((user(id).n+' '+(PROF[id].u||'')).toLowerCase())}"><div class="pick" data-act="profile" data-id="${id}">${av(id)}<div><b>${esc(user(id).n)}</b><div class="meta">${PROF[id].u?'@'+esc(PROF[id].u):'Membro del prototipo'}</div></div></div><button class="small pri" data-act="rfAdd" data-id="${id}">Aggiungi</button></div>`).join(''):'<p class="empty">Siete già tutti amici o in attesa di risposta.</p>'}</div>
-    ${sugg.length?`<div class="sec-t">Suggeriti</div>
-    <div class="box2">${sugg.map(k=>`<div class="row">${av(k)}<div><b>${esc(U[k].n)}</b>${ex}<div class="meta">${U[k].rep} punti${U[k].b?' · '+U[k].b:''}</div></div><button class="small pri" data-act="fAdd" data-id="${k}">Aggiungi</button></div>`).join('')}</div>`:''}
-
+    <button class="card setcard" data-act="tab" data-id="friends"><div><b>Amici</b><div class="meta">${nReq?(nReq===1?'1 richiesta da accettare':nReq+' richieste da accettare'):'Elenco, richieste e ricerca delle persone'}</div></div><span class="meta">›</span></button>
     <button class="card setcard" data-act="meView" data-id="settings"><div><b>Impostazioni</b><div class="meta">Posizione, notifiche, zone, mappa, privacy e account</div></div><span class="meta">›</span></button>
   `);
 }
@@ -1939,6 +2061,7 @@ function renderSettings(){
       ${wantAlerts()?`<div class="row" style="display:block"><b>Avvisami di domande entro</b><div class="seg" style="margin-top:8px">${[[500,'500 m'],[1000,'1 km'],[3000,'3 km'],[5000,'5 km']].map(([v,l])=>`<button class="${(PROF[myId]||{}).ar===v?'on':''}" data-act="alertRad" data-id="${v}">${l}</button>`).join('')}</div><div class="meta" style="margin-top:6px">Conta anche la zona scelta da chi chiede: vale la più piccola delle due. Vale solo per gli avvisi: mappa ed elenco mostrano tutto quello che c'è intorno.</div></div>`:''}
       <div class="row soon"><div><b>Non disturbare 23–7 <span class="phase">In arrivo</span></b><div class="meta">Non ancora attivo: oggi le notifiche arrivano a qualsiasi ora. Per silenziarle usa la modalità Full immersione o Non disturbare del telefono.</div></div>${swSoon('Non disturbare')}</div>
     </div>
+    ${discSettings()}
     <div class="sec-t">Mappa</div>
     <div class="box2"><div class="row" data-act="layers" style="cursor:pointer"><div><b>3D, traffico e riavvolgi</b><div class="meta">Scegli cosa vedere sulla mappa.</div></div><span class="meta">›</span></div></div>
     <div class="sec-t">Zone che segui</div>
@@ -1947,7 +2070,7 @@ function renderSettings(){
     ${ADMIN?`<div class="sec-t">Moderazione</div>
     <div class="box2">${REPORTS.length?REPORTS.map(r=>`<div class="row" style="display:block"><b>${esc(TT[r.target_type]||r.target_type)} · ${esc((REASONS.find(x=>x[0]===r.reason)||[0,r.reason])[1])}</b>
       <div class="meta">${r.target_user?esc(user(r.target_user).n)+' · ':''}${ago(Date.parse(r.created_at))}${r.excerpt?' · “'+esc(r.excerpt)+'”':''}${r.note?'<br>Nota: '+esc(r.note):''}</div>
-      <div class="acts" style="margin-top:6px">${r.target_type!=='user'?`<button class="red" data-act="modRemove" data-id="${r.id}">Rimuovi il contenuto</button>`:''}<button data-act="modIgnore" data-id="${r.id}">Ignora</button></div></div>`).join(''):'<div class="row"><div class="meta">Nessuna segnalazione da controllare.</div></div>'}</div>`:''}
+      <div class="acts" style="margin-top:6px">${r.target_type!=='user'?`<button class="red" data-act="modRemove" data-id="${r.id}">Rimuovi il contenuto</button>`:''}${r.target_type==='discussion'?`<button data-act="disc" data-id="${r.target_id}">Apri</button>`:''}<button data-act="modIgnore" data-id="${r.id}">${r.target_type.startsWith('discussion')?'Va bene, lasciala visibile':'Ignora'}</button></div></div>`).join(''):'<div class="row"><div class="meta">Nessuna segnalazione da controllare.</div></div>'}</div>`:''}
     <div class="sec-t">Account</div>
     <div class="box2">
       <div class="row"><div><b>${esc(myEmail)}</b><div class="meta">Accesso attivo · domande e risposte nel database condiviso</div></div><button class="small sec" data-act="logout">Esci</button></div>
@@ -1962,7 +2085,7 @@ function renderSettings(){
         <button class="sw ${showDemo()?'on':''}" data-act="demoToggle" role="switch" aria-checked="${showDemo()}" aria-label="Mostra i contenuti di esempio"></button></div>
       ${showDemo()?'<div class="row"><button class="small sec red" data-act="reset">Ripristina amici e impostazioni di esempio</button></div>':''}
     </div>
-    <p class="demo">Prototipo V28. Domande, risposte, foto, gruppi, zone seguite, amicizie e avvisi sono nel database; restano su questo telefono solo gli amici di esempio e alcune impostazioni.</p>`);
+    <p class="demo">Prototipo V30. Domande, risposte, foto, gruppi, zone seguite, amicizie e avvisi sono nel database; restano su questo telefono solo gli amici di esempio e alcune impostazioni.</p>`);
 }
 
 /* ---------- profilo di una persona ---------- */
@@ -2007,8 +2130,11 @@ let keepScroll=false;
 function openModal(html,kind){clearTimeout(closeT);const m=$('#modal'),b=$('#mbox'),vis=!m.classList.contains('hide')&&!m.classList.contains('closing'),
   same=vis&&b._h===html,stay=vis&&keepScroll&&modalKind===(kind||null),sc=b.scrollTop;
   m.classList.remove('closing');if(!same){b.innerHTML=html;b._h=html}m.classList.remove('hide');
+  if((modalKind==='ask'||modalKind==='spot')&&kind!=='ask'&&kind!=='spot')dropSpotMk();
   modalKind=kind||null;b.scrollTop=same||stay?sc:0}
-function closeModal(){openId=null;modalKind=null;$('#mbox')._h=null;const m=$('#modal');if(m.classList.contains('hide'))return;
+// V29: il segnaposto del punto scelto vive solo finché serve (finestra Chiedi o scheda del posto); prima restava sulla mappa fino al riavvio
+function dropSpotMk(){if(spotMarker&&!spotSel){map.removeLayer(spotMarker);spotMarker=null}}
+function closeModal(){if(modalKind==='ask'||modalKind==='spot')dropSpotMk();openId=null;modalKind=null;$('#mbox')._h=null;const m=$('#modal');if(m.classList.contains('hide'))return;
   m.classList.add('closing');clearTimeout(closeT);closeT=setTimeout(()=>{m.classList.add('hide');m.classList.remove('closing')},160)}
 
 function openPlace(id){
@@ -2037,8 +2163,8 @@ function openPlace(id){
 function openAsk(placeId,text,sp){
   const pl=placeId?db.places.find(x=>x.id===placeId):null;
   if(!pl&&!sp&&!me){openSearch('ask');return} // V18: senza GPS si sceglie prima il posto
-  const label=pl?pl.name:sp?sp.name:placeLabel,defR='5000'; // V17: 500 m · 2 km · 5 km (consigliato) · 20 km, proposta di Giovanni del 01/12
-  openModal(`<div class="mhead"><h3>${pl||sp?'Chiedi a chi è lì':'Cosa succede qui?'}</h3>${VIS_OK?'<button type="button" class="visbtn" id="visBtn" aria-pressed="false" aria-label="Visibile a tutti. Tocca per riservarlo agli amici"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c.5-3.3 3-5 6-5s5.5 1.7 6 5M15 14.5c2.6-.3 5 1 5.6 4"/></svg></button>':''}</div><div class="meta">📍 ${esc(label)}${sp?' · '+esc(short(sp.addr)):''}</div>
+  let label=pl?pl.name:sp?sp.name:placeLabel;const defR='5000'; // V17: 500 m · 2 km · 5 km (consigliato) · 20 km, proposta di Giovanni del 01/12
+  openModal(`<div class="mhead"><h3>${pl||sp?'Chiedi a chi è lì':'Cosa succede qui?'}</h3>${VIS_OK?'<button type="button" class="visbtn" id="visBtn" aria-pressed="false" aria-label="Visibile a tutti. Tocca per riservarlo agli amici"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c.5-3.3 3-5 6-5s5.5 1.7 6 5M15 14.5c2.6-.3 5 1 5.6 4"/></svg></button>':''}</div><div class="meta" id="askWhere">📍 ${esc(label)}${sp&&short(sp.addr)?' · '+esc(short(sp.addr)):''}</div>
     <form id="askForm">
     <p class="meta hide" id="visHint" style="margin:6px 0 0" aria-live="polite"></p>
     <label style="margin-top:12px">Tipo <span class="meta" style="font-weight:400">· uno solo, obbligatorio</span></label>
@@ -2056,6 +2182,7 @@ function openAsk(placeId,text,sp){
     <div class="seg" data-name="exp"><button type="button" data-v="1">1 ora</button><button type="button" class="on" data-v="3">3 ore</button><button type="button" data-v="24">24 ore</button><button type="button" data-v="48">48 ore</button></div>
     <div class="meta" style="margin-top:10px">Pubblichi come <b>${esc(meU().n)}</b> · cambia in Profilo</div>
     <div class="btns"><button type="button" class="sec" data-close>Annulla</button><button class="pri">Pubblica</button></div></form>`,'ask');
+  if(sp&&sp.nameP)sp.nameP.then(n=>{label=n;const w=$('#askWhere');if(w&&spot===sp)w.textContent='📍 '+n});
   const f=$('#askForm');let photo=null,catTouched=false,type='q';
   // V21: categorie facoltative e multiple, in un ordine diverso per tipo; la proposta dal testo (V16) segna una categoria finché non tocchi tu
   const sel=new Set(),drawCats=()=>{setHTML($('#catChips'),CAT_ORDER[type].map(k=>`<button type="button" class="chip ${sel.has(k)?'on':''}" data-v="${k}" aria-pressed="${sel.has(k)}">${k==='emergenza'?'🔴 ':''}${CATS[k]}</button>`).join(''))};
@@ -2089,10 +2216,11 @@ function openAsk(placeId,text,sp){
     vb.setAttribute('aria-label',visOn?'Solo amici. Tocca per renderlo visibile a tutti':'Visibile a tutti. Tocca per riservarlo agli amici');
     vh.classList.toggle('hide',!(sos||visOn));vh.textContent=sos?'Gli SOS sono sempre visibili a tutti.':'Solo i tuoi amici vedranno questo pin.'};
   if(vb){vb.onclick=()=>{visOn=!visOn;drawVis()};f.querySelectorAll('[data-name="type"] button').forEach(b=>b.addEventListener('click',()=>setTimeout(drawVis,0)))}
-  f.onsubmit=async e=>{e.preventDefault();const t=$('#askText').value.trim();if(!t)return;
+  f.onsubmit=async e=>{e.preventDefault();const t=$('#askText').value.trim();if(!t){toast('Scrivi qualcosa: il testo è vuoto');$('#askText').focus();return} // V29: prima non diceva perché
     const v=n=>{const o=f.querySelector(`[data-name="${n}"] .on`);return o?o.dataset.v:null};
     if(!TYPES[v('type')]){toast('Scegli il tipo: Domanda, Notizia o SOS');return}
     const base=pl||sp||me,btn=f.querySelector('.pri');btn.disabled=true;btn.textContent=photo?'Carico la foto…':'Salvo…';
+    if(sp&&sp.nameP)label=await Promise.race([sp.nameP,new Promise(ok=>setTimeout(()=>ok('Punto a '+sp.lat.toFixed(4)+', '+sp.lng.toFixed(4)),4000))]);
     let photoUrl=null;
     if(photo){const path=`${myId}/${Date.now()}.jpg`,up=await sb.storage.from('post-photos').upload(path,photo,{contentType:'image/jpeg',cacheControl:'31536000'});
       if(up.error){toast('Foto non caricata: '+up.error.message);btn.disabled=false;btn.textContent='Pubblica';return}
@@ -2119,29 +2247,29 @@ function openThread(id){
   const kws=kwOf(p);
   openModal(`<div class="who" data-act="profile" data-id="${esc(p.by)}">${av(p.by)}<div><b>${esc(u.n)}</b><div class="meta">${ago(p.t)}, ${p.exp>now()?'scade tra '+left(p.exp):'scaduto '+ago(p.exp)}</div></div></div>
     <div class="facts" style="margin-top:12px">${typeTags(p)}</div>
-    <h3>${fmtTxt(p.text)}</h3>${p.photo?`<a href="${esc(p.photo)}" target="_blank" rel="noopener"><img class="timg" src="${esc(p.photo)}" alt="Foto allegata"></a>`:''}
+    <h3 class="utxt">${fmtTxt(p.text)}</h3>${p.photo?`<a href="${esc(p.photo)}" target="_blank" rel="noopener"><img class="timg" src="${esc(p.photo)}" alt="Foto allegata"></a>`:''}
     <div class="meta">📍 ${p.placeId?`<a href="#" data-act="place" data-id="${p.placeId}">${esc(p.place)}</a>`:esc(p.place)} · zona ${fmtD(p.radius)}</div>
     ${kws.length?`<div class="kws" aria-label="Parole chiave">${kws.map(k=>`<button class="kw" data-act="tagSearch" data-v="${esc(k)}">#${esc(k)}</button>`).join('')}</div>`:''}
-    ${p.resolved?`<div class="resbar">✓ Risolto${p.crowdClosed?`: chiuso perché lo dicono ${p.resOthers} persone`:p.resolves?`, lo dicono ${p.resolves} person${p.resolves===1?'a':'e'}`:''}</div>`:sosPendHtml(p)}${renewHtml(p)}
+    ${p.resolved?`<div class="resbar">✓ Risolto${p.crowdClosed?`: chiuso perché lo dicono ${p.resOthers} persone`:''}</div>`:sosPendHtml(p)}${renewHtml(p)}
     ${p.type==='s'&&!p.resolved?`<button class="pri sosbtn" data-act="poster" data-id="${p.id}">Crea il volantino con QR</button>`:''}
-    <div class="acts" style="margin-top:10px"><button class="ok ${p.myConfirm?'on':''}" data-act="react" data-id="${p.id}" data-v="confirm">✓ Confermo${p.confirms?' '+p.confirms:''}</button><button class="ok ${p.myResolve?'on':''}" data-act="react" data-id="${p.id}" data-v="resolved">Risolto${p.resolves?' '+p.resolves:''}</button></div>
+    ${p.resolved?(p.by==='me'&&!p.crowdClosed?`<div class="acts" style="margin-top:10px"><button data-act="react" data-id="${p.id}" data-v="resolved">Riapri</button></div>`:''):`<div class="acts" style="margin-top:10px"><button class="ok ${p.myConfirm?'on':''}" data-act="react" data-id="${p.id}" data-v="confirm">✓ Confermo${p.confirms?' '+p.confirms:''}</button><button class="ok ${p.myResolve?'on':''}" data-act="react" data-id="${p.id}" data-v="resolved">Risolto${p.resolves?' '+p.resolves:''}</button></div>`}
     <div class="acts"><button class="${p.voted?'on':''}" data-act="voteP" data-id="${p.id}">▲ Utile ${p.votes}</button><button class="${p.follow?'on':''}" data-act="follow" data-id="${p.id}" title="${p.follow?'Tocca per non ricevere più avvisi da questa discussione':'Tocca per ricevere un avviso a ogni risposta'}">${p.follow?'Segui ✓':p.muted?'Silenziata':'Segui'}</button><button data-act="moreT" aria-expanded="false" aria-controls="moreMenu" title="Altre azioni">⋯ Altro</button></div><div class="more-menu hide" id="moreMenu"><button data-act="share" data-id="${p.id}">↗ Condividi</button><button data-act="whyPost" data-id="${p.id}">? Perché succede? Cerca i motivi</button>${p.type!=='s'?`<button data-act="poster" data-id="${p.id}">▦ Volantino con QR</button>`:''}${p.by!=='me'?`<button class="red" data-act="flag" data-id="post" data-v="${p.id}">⚑ Segnala</button>`:`<button class="red" data-act="del" data-id="${p.id}">Elimina</button>`}</div>
     <label>${answers.length} rispost${answers.length===1?'a':'e'}</label>
     ${answers.length?answers.map(a=>{const au=user(a.by),near=a.d!=null&&a.d<=era;return`<div class="ans ${a.best?'best':''}">
       <div class="who"><span class="who" data-act="profile" data-id="${esc(a.by)}">${av(a.by)}<b>${esc(au.n)}</b></span>${near?'<span class="near">Era lì</span>':''}${a.best?'<span class="near">Migliore</span>':''}</div>
-      <p>${fmtTxt(a.text)}</p>${a.place?`<button class="aplace" data-act="ansPlaceOpen" data-id="${esc(p.id)}" data-v="${esc(a.id)}"><span>📍</span><span><b>${esc(a.place.name)}</b>${a.place.addr?`<small>${esc(short(a.place.addr)||a.place.addr)}</small>`:''}</span><span class="meta">›</span></button>`:''}${a.photo?`<a href="${esc(a.photo)}" target="_blank" rel="noopener"><img class="aimg" src="${esc(a.photo)}" alt="Foto della risposta" loading="lazy"></a>`:''}<div class="meta">${a.d!=null?'da '+fmtD(a.d)+' dal posto':'distanza non nota'} · ${ago(a.t)}${a.demo?' · esempio':''}</div>
+      <p class="utxt">${fmtTxt(a.text)}</p>${a.place?`<button class="aplace" data-act="ansPlaceOpen" data-id="${esc(p.id)}" data-v="${esc(a.id)}"><span>📍</span><span><b>${esc(a.place.name)}</b>${a.place.addr?`<small>${esc(short(a.place.addr)||a.place.addr)}</small>`:''}</span><span class="meta">›</span></button>`:''}${a.photo?`<a href="${esc(a.photo)}" target="_blank" rel="noopener"><img class="aimg" src="${esc(a.photo)}" alt="Foto della risposta" loading="lazy"></a>`:''}<div class="meta">${a.d!=null?'da '+fmtD(a.d)+' dal posto':'distanza non nota'} · ${ago(a.t)}${a.demo?' · esempio':''}</div>
       <div class="acts"><button class="${a.voted?'on':''}" data-act="voteA" data-id="${p.id}" data-v="${a.id}">▲ Utile ${a.votes}</button>
       ${p.by==='me'&&!a.best&&a.by!=='me'?`<button data-act="best" data-id="${p.id}" data-v="${a.id}">Segna migliore</button>`:''}
       ${a.by!=='me'&&au.u?`<button data-act="replyTo" data-id="ansText" data-v="${esc(a.by)}">Rispondi a @${esc(au.u)}</button>`:''}
       ${a.by!=='me'?`<button data-act="flag" data-id="answer" data-v="${a.id}">Segnala</button>`:`<button class="red" data-act="delA" data-id="${p.id}" data-v="${a.id}">Elimina</button>`}</div></div>`}).join(''):'<p class="empty">Ancora nessuna risposta. Chi è in zona riceve un avviso.</p>'}
-    <div class="composer">
+    ${p.resolved?`<p class="meta" style="margin-top:12px">Questo pin è chiuso: non è più sulla mappa e non si può più rispondere.</p><div class="btns"><button class="sec" data-close>Chiudi</button></div>`:`<div class="composer">
     ${inside?`<div class="okline">Sei entro ${fmtR(era)} dal posto: la tua risposta avrà il bollino “Era lì”.</div>`:`<div class="warn" style="margin:0 0 8px">${d!=null?'Sei a '+fmtD(d)+' dal posto':'Posizione non nota'}: la tua risposta non avrà il bollino “Era lì” (per questa domanda serve essere entro ${fmtR(era)}).</div>`}
     <textarea id="ansText" maxlength="280" aria-label="Rispondi" placeholder="Rispondi${d!=null?' (sei a '+fmtD(d)+')':''}: cosa vedi da lì?">${esc(draft)}</textarea>
     <div class="photo-pick" id="ansPick"></div>
     ${!ansPlaceDb?'':ansPlaceSel?`<div class="ansplace-sel"><span>📍 <b>${esc(ansPlaceSel.name)}</b></span><button data-act="ansPlaceDel">Togli</button></div>`:`<button class="linkbtn" data-act="ansPlace">📍 Aggiungi un posto (es. dove andare)</button>`}
-    <div class="btns"><button class="sec" data-close>Chiudi</button><button class="pri" data-act="sendAns" data-id="${p.id}">Invia risposta</button></div></div>`,'thread');
+    <div class="btns"><button class="sec" data-close>Chiudi</button><button class="pri" data-act="sendAns" data-id="${p.id}">Invia risposta</button></div></div>`}`,'thread');
   if(openId!==id)ansPhoto=null;
-  openId=id;bindPhoto($('#ansPick'),b=>ansPhoto=b,ansPhoto,'Aggiungi una foto da lì');
+  openId=id;if(p.resolved)return;bindPhoto($('#ansPick'),b=>ansPhoto=b,ansPhoto,'Aggiungi una foto da lì');
   bindMentions($('#ansText'),()=>({part:[p.by,...p.answers.map(a=>a.by)].map(x=>x==='me'?myId:x),near:p}));
 }
 
@@ -2159,43 +2287,53 @@ function kwOf(p){const t=String(p.text||''),set=new Set(),add=w=>{const n=norm(w
   for(const m of t.matchAll(KW_EXTRA))add(m[1]);
   (p.cats||(p.cat?[p.cat]:[])).forEach(c=>{const re=CAT_WORDS[c];if(re)(t.match(new RegExp(re.source,'gi'))||[]).forEach(add)}); // V21: tutte le categorie scelte
   return[...set].slice(0,6)}
+// V29: rilevanza = prima le parole cercate nel testo, poi la vicinanza, poi la data
+const byRel=(a,b)=>(a.rk-b.rk)||((a.d??9e9)-(b.d??9e9))||(b.t-a.t);
 function searchPosts(q){
   if(q.startsWith('#')){const k=norm(q.slice(1)).replace(/ /g,'');if(k.length<2)return[];
     return withD(alive()).filter(p=>kwOf(p).some(x=>x.startsWith(k))||(' '+norm(p.text)).includes(' '+k))
-      .map(p=>({...p,score:(p.d!=null?Math.min(p.d,50000)/1000:10)+(now()-p.t)/H-p.votes})).sort((a,b)=>a.score-b.score)}
+      .map(p=>({...p,rk:(' '+norm(p.text)).includes(' '+k)?0:1})).sort(byRel)}
   const w=norm(q).split(' ').filter(x=>x.length>1).map(x=>x.length>4?x.replace(/[aeiou]$/,''):x);if(!w.length)return[]; // evento/eventi, festa/feste
   return withD(alive()).map(p=>{const hay=' '+norm([p.text,p.place,catsTxt(p),(p.cats||[]).join(' '),p.type==='n'?'notizia notizie':p.type==='s'?'sos aiuto':'domanda domande',user(p.by).n,kwOf(p).join(' ')].join(' '))+' ';
       if(!w.every(x=>hay.includes(' '+x)))return null;
-      const score=(p.d!=null?Math.min(p.d,50000)/1000:10)+(now()-p.t)/H-(norm(p.text).includes(w.join(' '))?5:0)-p.votes-p.confirms;
-      return{...p,score}}).filter(Boolean).sort((a,b)=>a.score-b.score)}
+      const tx=' '+norm(p.text)+' ';return{...p,rk:w.every(x=>tx.includes(' '+x))?0:1}}).filter(Boolean).sort(byRel)}
 // V18: ricerca unica. Un solo elenco con posti (nell'app e nel mondo), domande attive e storico; un tocco sul posto apre la sua scheda
 // (o, se arrivi da "Chiedi" senza GPS, apre subito la domanda su quel posto).
-let searchMode='',srchT=0,srchSeq=0,histRes=[];
+let searchMode='',srchT=0,srchSeq=0,histRes=[],srAll='',srSort='rel',srDraw=null;
+/* V29: ogni gruppo mostra 3 risultati e «Vedi tutti», che apre l'elenco completo con l'ordine (Rilevanza, Vicinanza, Recenti) */
+const SR_N=3;
+const srHead=(k,title,n)=>srAll===k?'':`<label class="srh"><span>${title}</span>${n>SR_N?`<button type="button" class="link" data-act="srAll" data-id="${k}">Vedi tutti (${n})</button>`:''}</label>`;
+const srTop=(title,opts)=>`<div class="srtop"><button type="button" class="link" data-act="srAll" data-id="">‹ Tutti i risultati</button><b>${title}</b></div>${opts.length?`<div class="chips srord" role="group" aria-label="Ordina">${[['rel','Rilevanza'],['near','Vicinanza'],['new','Recenti']].filter(o=>opts.includes(o[0])).map(([k,l])=>`<button type="button" class="chip ${srSort===k?'on':''}" data-act="srSort" data-id="${k}">${l}</button>`).join('')}</div>`:''}`;
+const srOrd=l=>srSort==='near'?l.slice().sort((a,b)=>(a.d??9e9)-(b.d??9e9)):srSort==='new'?l.slice().sort((a,b)=>(b.t||0)-(a.t||0)):l;
 const fmtDay=ms=>new Date(ms).toLocaleDateString('it-IT',{day:'numeric',month:'short'})+', '+new Date(ms).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
 const sresRow=(act,id,ic,title,meta,extra='')=>`<div class="sres${extra}" data-act="${act}" data-id="${id}" role="button" tabindex="0"><span class="ic">${ic}</span><div class="tx"><b>${title}</b><div class="meta">${meta}</div></div><span class="meta">›</span></div>`;
 function openSearch(mode){
-  searchMode=mode==='ask'||mode==='ans'?mode:'';geoRes=[];histRes=[];
+  searchMode=mode==='ask'||mode==='ans'?mode:'';geoRes=[];histRes=[];discRes=[];tagRes=[];srAll='';srSort='rel';
   const ask=searchMode==='ask',pick=!!searchMode,ansM=searchMode==='ans'; // V20: 'ans' = scegli il posto da mettere nella risposta
   openModal(`<h3>${ask?'Dove vuoi chiedere?':ansM?'Quale posto vuoi indicare?':'Cerca'}</h3>${ask?'<p class="meta">Non so dove sei: scegli il posto e la domanda arriva a chi è lì.</p>':ansM?'<p class="meta">Es. il ristorante dove andare: nella risposta diventa un posto da toccare.</p>':''}
-    <form id="qf" style="display:flex;gap:8px;margin-top:8px"><input id="q" type="search" enterkeyhint="search" placeholder="${ask?'Es. Gorlago, stazione di Bergamo, Esselunga':ansM?'Es. Pizzeria da Mario, Oriocenter':'Posti, domande, notizie, #parola…'}" aria-label="Cerca" autocomplete="off"><button class="pri" style="flex:none">Cerca</button></form>
+    <form id="qf" style="display:flex;gap:8px;margin-top:8px"><input id="q" type="search" enterkeyhint="search" placeholder="${ask?'Es. Gorlago, stazione di Bergamo, Esselunga':ansM?'Es. Pizzeria da Mario, Oriocenter':'Posti, pin, discussioni, #parola…'}" aria-label="Cerca" autocomplete="off"><button class="pri" style="flex:none">Cerca</button></form>
     ${ask?'<button class="sec" style="width:100%;margin-top:10px" data-act="pickMap">📍 Tocca un punto sulla mappa</button>':''}
-    <div id="qloc"></div><div id="qposts"></div><div id="qhist"></div><div class="btns"><button class="sec" ${ansM?'data-act="ansBack"':'data-close'}>${ansM?'Torna alla risposta':'Chiudi'}</button></div>`,'search');
+    <div id="qloc"></div><div id="qposts"></div><div id="qdisc"></div><div id="qhist"></div><div class="btns"><button class="sec" ${ansM?'data-act="ansBack"':'data-close'}>${ansM?'Torna alla risposta':'Chiudi'}</button></div>`,'search');
   const isTag=q=>!pick&&q.startsWith('#'); // V20: con # cerco solo nelle domande e notizie (niente TomTom)
-  const draw=()=>{const q=$('#q').value.trim(),ql=q.toLowerCase();
-    if(isTag(q)){$('#qloc').innerHTML='<p class="meta" style="margin-top:10px">Con # cerco solo nelle domande, notizie ed eventi, non nei posti.</p>'}else{
-    const r=withD(db.places).filter(p=>!ql||norm(p.name+' '+p.cat).includes(norm(ql))).sort((a,b)=>(a.d??0)-(b.d??0)).slice(0,ql?5:6);
-    const app=r.map(p=>sresRow('splace',p.id,'📍',esc(p.name),esc(p.cat)+(p.d!=null?' · '+fmtD(p.d):'')+' · nell’app'));
-    const world=geoRes.slice(0,6).map((g,i)=>sresRow('geo',i,'🌍',esc(g.name),(g.cat?esc(g.cat)+' · ':'')+esc(short(g.addr)||g.addr||'')+(me?' · '+fmtD(dist(me,g)):'')));
-    const st=$('#qloc').dataset.st||'';
-    $('#qloc').innerHTML=(app.length||world.length||st?`<label>${pick?'Scegli il posto':'Posti'}</label>`:'')+app.join('')+world.join('')+
-      (st==='wait'?'<p class="meta" style="margin-top:8px">Cerco nel mondo…</p>':st==='none'?'<p class="meta" style="margin-top:8px">Nessun altro posto trovato. Prova a scriverlo in un altro modo.</p>':st==='err'?'<p class="meta" style="margin-top:8px">Ricerca nel mondo non disponibile ora, riprova tra poco.</p>':
-       q.length>=2&&!world.length?'<p class="meta" style="margin-top:8px">Non lo trovi? Tocca Cerca per cercarlo in tutto il mondo.</p>':'')+
-      (world.length?`<p class="demo">Ricerca © ${geoRes[0].src==='tomtom'?'TomTom':'OpenStreetMap'}</p>`:'')}
-    if(pick){$('#qposts').innerHTML='';$('#qhist').innerHTML='';return}
+  const draw=()=>{if(!$('#q'))return;const q=$('#q').value.trim(),ql=q.toLowerCase(),has=q.replace(/^#/,'').length>=2,show=k=>!srAll||srAll===k;
+    const tag=isTag(q),st=$('#qloc').dataset.st||'';let H1='';
+    if(!tag&&show('places')){
+      const app=withD(db.places).filter(p=>!ql||norm(p.name+' '+p.cat).includes(norm(ql))).sort((a,b)=>(a.d??0)-(b.d??0))
+        .map(p=>({d:p.d,h:sresRow('splace',p.id,'📍',esc(p.name),esc(p.cat)+(p.d!=null?' · '+fmtD(p.d):'')+' · nell’app')}));
+      const world=geoRes.map((g,i)=>({d:me?dist(me,g):null,h:sresRow('geo',i,'🌍',esc(g.name),(g.cat?esc(g.cat)+' · ':'')+esc(short(g.addr)||g.addr||'')+(me?' · '+fmtD(dist(me,g)):''))}));
+      const all=app.concat(world),full=srAll==='places'||pick,l=srAll==='places'?srOrd(all):all.slice(0,pick?8:SR_N);
+      H1=(srAll==='places'?srTop('Posti',['rel','near']):all.length||st?srHead('places',pick?'Scegli il posto':'Posti',pick?0:all.length):'')+l.map(x=>x.h).join('')+
+        (st==='wait'?'<p class="meta" style="margin-top:8px">Cerco nel mondo…</p>':st==='none'?'<p class="meta" style="margin-top:8px">Nessun altro posto trovato. Prova a scriverlo in un altro modo.</p>':st==='err'?'<p class="meta" style="margin-top:8px">Ricerca nel mondo non disponibile ora, riprova tra poco.</p>':
+         q.length>=2&&!world.length&&!srAll?'<p class="meta" style="margin-top:8px">Non lo trovi? Tocca Cerca per cercarlo in tutto il mondo.</p>':'')+
+        (world.length?`<p class="demo">Ricerca © ${geoRes[0].src==='tomtom'?'TomTom':'OpenStreetMap'}</p>`:'')}
+    $('#qloc').innerHTML=H1;
+    if(pick){$('#qposts').innerHTML='';$('#qdisc').innerHTML='';$('#qhist').innerHTML='';return}
     // V16: la ricerca guarda anche dentro domande e notizie (testo, posto, categoria)
-    const ps=q.replace(/^#/,'').length>=2?searchPosts(q):[];
-    $('#qposts').innerHTML=q.replace(/^#/,'').length>=2?(ps.length?`<label>${isTag(q)?esc(q)+': ':''}Domande e notizie attive (${ps.length})</label>`+ps.slice(0,8).map(p=>sresRow('thread',p.id,p.type==='n'?'📰':'❓',esc(p.text),esc(p.place.split(' · ')[0])+' · '+ago(p.t)+' · '+p.answers.length+' rispost'+(p.answers.length===1?'a':'e'))).join(''):`<p class="meta" style="margin-top:12px">Nessuna domanda o notizia attiva con ${isTag(q)?esc(q):'queste parole'}.</p>`):'';
-    $('#qhist').innerHTML=histRes.length?`<label>Chiuse o scadute (ultimi 30 giorni)</label>`+histRes.slice(0,6).map(histRow).join(''):''};
+    const ps=has&&show('posts')?searchPosts(q):[],pl=srAll==='posts'?srOrd(ps):ps.slice(0,SR_N);
+    $('#qposts').innerHTML=!has||!show('posts')?'':ps.length?(srAll==='posts'?srTop('Attività',['rel','near','new']):srHead('posts','Attività',ps.length))+pl.map(p=>sresRow('thread',p.id,p.type==='n'?'📰':p.type==='s'?'🆘':'❓',esc(p.text),esc(p.place.split(' · ')[0])+(p.d!=null?' · '+fmtD(p.d):'')+' · '+ago(p.t)+' · '+p.answers.length+' rispost'+(p.answers.length===1?'a':'e'))).join(''):srAll?'':`<p class="meta" style="margin-top:12px">Nessun pin attivo con ${tag?esc(q):'queste parole'}.</p>`;
+    $('#qdisc').innerHTML=has?srDisc(q,show):'';
+    $('#qhist').innerHTML=histRes.length&&show('hist')?(srAll==='hist'?srTop('Chiuse o scadute',[]):srHead('hist',`Chiuse o scadute (ultimi ${HIST_DAYS} giorni)`,histRes.length))+(srAll==='hist'?histRes:histRes.slice(0,SR_N)).map(histRow).join(''):''};
+  srDraw=draw;
   const typeahead=()=>{clearTimeout(srchT);const q=$('#q').value.trim(),seq=++srchSeq;
     if(q.replace(/^#/,'').length<3){geoRes=[];histRes=[];draw();return}
     if(isTag(q)){geoRes=[];srchT=setTimeout(async()=>{const k=q.slice(1),h=await fetchHist(k).catch(()=>[]);if(seq!==srchSeq||!$('#q'))return;histRes=closedNow(k).concat(h);draw()},400);return}
@@ -2203,7 +2341,7 @@ function openSearch(mode){
     srchT=setTimeout(async()=>{
       const [t,h]=await Promise.all([worldTT(q).catch(()=>[]),pick?[]:fetchHist(q).catch(()=>[])]);
       if(seq!==srchSeq||!$('#q'))return;geoRes=t;histRes=pick?[]:closedNow(q).concat(h);draw()},550)};
-  $('#q').oninput=()=>{delete $('#qloc').dataset.st;draw();typeahead()};
+  $('#q').oninput=()=>{srAll='';srSort='rel';if(!pick)discSearch($('#q').value.trim());delete $('#qloc').dataset.st;draw();typeahead()};
   $('#qf').onsubmit=async e=>{e.preventDefault();const q=$('#q').value.trim();if(q.length<2)return;$('#q').blur();clearTimeout(srchT);const seq=++srchSeq;
     if(isTag(q)){const k=q.slice(1),h=await fetchHist(k).catch(()=>[]);if(seq!==srchSeq||!$('#q'))return;histRes=closedNow(k).concat(h);draw();return}
     const box=$('#qloc');box.dataset.st='wait';draw();
@@ -2229,16 +2367,18 @@ function startPick(){closeModal();pickMode=true;searchMode='';if(spotSel)actions
   b.innerHTML='<b>Tocca il punto sulla mappa dove vuoi chiedere</b><button data-act="pickCancel">Annulla</button>';b.classList.remove('hide')}
 function stopPick(){pickMode=false;const b=$('#pickbar');if(b)b.classList.add('hide')}
 function pickAt(lat,lng){stopPick();
-  spot={name:'Punto scelto sulla mappa',addr:'',lat,lng,type:'pin',bbox:[],src:'map'};
+  spot={name:'Cerco il nome del posto…',addr:'',lat,lng,type:'pin',bbox:[],src:'map'};
+  const s=spot;s.nameP=pointName(lat,lng).then(n=>s.name=n);
   if(spotMarker)map.removeLayer(spotMarker);
   spotMarker=L.marker([lat,lng],{icon:L.divIcon({className:'',html:'<div class="spot-pin"></div>',iconSize:[34,34],iconAnchor:[17,34]}),zIndexOffset:900}).on('click',openSpot).addTo(map);
   openAsk(null,'',spot)}
 
-/* V18: storico delle domande chiuse o scadute (ultimi 30 giorni, sola lettura) */
+/* V18: storico delle domande chiuse o scadute (ultimi HIST_DAYS giorni, sola lettura) */
 let HIST=null,histLoading=false;
+const HIST_DAYS=7; // V29: meno giorni di memoria (prima 30), come chiesto nella prova V25; numero da confermare
 async function fetchHist(q){
   let x=sb.from('posts').select('id,kind,category,categories,place_label,lat,lng,radius_m,body,author_id,demo_author,best_answer_id,created_at,expires_at,photo_url')
-    .eq('is_demo',false).lt('expires_at',iso(now())).gte('created_at',iso(now()-30*24*H)).order('expires_at',{ascending:false}).limit(q?20:40);
+    .eq('is_demo',false).lt('expires_at',iso(now())).gte('created_at',iso(now()-HIST_DAYS*24*H)).order('expires_at',{ascending:false}).limit(q?20:100);
   const s=String(q||'').replace(/[%*,()."'\\]/g,' ').trim();
   if(s)x=x.or(`body.ilike.*${s}*,place_label.ilike.*${s}*`);
   const r=await x;if(r.error)throw r.error;
@@ -2249,7 +2389,7 @@ async function fetchHist(q){
     const tc=typeCats(p);
     return{id:p.id,type:tc.type,cats:tc.cats,cat:tc.cats[0]||'',place:p.place_label||'',lat:p.lat,lng:p.lng,radius:p.radius_m,text:p.body,photo:p.photo_url,by:whoH(p),
       t:Date.parse(p.created_at),exp:Date.parse(p.expires_at),best:p.best_answer_id,n:ac[p.id]||0,
-      resolved:res.some(z=>z.user_id===p.author_id)||res.length>=2}}).filter(p=>!blockedSet().has(p.by))}
+      resolved:res.some(z=>z.user_id===p.author_id)||(tc.type==='s'&&res.length>=SOS_CLOSE_N)}}).filter(p=>!blockedSet().has(p.by))}
 const blockedSet=()=>new Set([...db.blocked,...BLOCKS]),whoH=r=>r.author_id?(r.author_id===myId?'me':r.author_id):r.demo_author;
 const histRow=p=>sresRow('hist',p.id,p.resolved?'✓':'🕓',esc(p.text),esc(p.place.split(' · ')[0])+' · '+(p.resolved?'risolta':'scaduta')+' il '+fmtDay(p.exp)+' · '+p.n+' rispost'+(p.n===1?'a':'e'),' histrow');
 // V19: gli SOS chiusi da chi li ha creati compaiono subito nello storico, anche prima della scadenza
@@ -2257,7 +2397,7 @@ const closedNow=q=>{const w=norm(q||'').split(/\s+/).filter(Boolean);
   return db.posts.filter(p=>p.exp>now()&&sosClosed(p)&&!p.demo&&w.every(x=>norm(p.text+' '+(p.place||'')).includes(x)))
     .map(p=>({id:p.id,type:p.type,cats:p.cats,cat:p.cat,place:p.place||'',lat:p.lat,lng:p.lng,radius:p.radius,text:p.text,photo:p.photo,by:p.by,t:p.t,exp:now(),best:null,n:p.answers.length,resolved:true}))};
 async function loadHist(){if(histLoading)return;histLoading=true;
-  try{HIST=closedNow('').concat(await fetchHist(''))}catch(e){HIST='err'}histLoading=false;if(tab==='feed'&&feedF==='hist')renderFeed()}
+  try{HIST=closedNow('').concat(await fetchHist(''))}catch(e){HIST='err'}histLoading=false;if((tab==='feed'&&feedF==='hist')||(tab==='friends'&&friendsF==='hist'))render()}
 async function openHist(id){
   const p=(Array.isArray(HIST)?HIST:[]).concat(histRes).find(x=>x.id===id);if(!p)return;
   openModal(`<p class="meta">Carico…</p>`,'hist');
@@ -2269,11 +2409,11 @@ async function openHist(id){
   histAgain=again;
   openModal(`<div class="facts"><span class="tag hist">${p.resolved?'✓ Risolta':'Scaduta'} il ${fmtDay(p.exp)}</span>${(p.cats||[]).map(c=>`<span class="tag cat">${esc(CATS[c])}</span>`).join('')}</div>
     <div class="who" style="margin-top:10px">${av(p.by)}<div><b>${esc(u.n)}</b><div class="meta">${TYPES[p.type]||'Domanda'} del ${fmtDay(p.t)}</div></div></div>
-    <h3>${fmtTxt(p.text)}</h3>${p.photo?`<a href="${esc(p.photo)}" target="_blank" rel="noopener"><img class="timg" src="${esc(p.photo)}" alt="Foto allegata"></a>`:''}
+    <h3 class="utxt">${fmtTxt(p.text)}</h3>${p.photo?`<a href="${esc(p.photo)}" target="_blank" rel="noopener"><img class="timg" src="${esc(p.photo)}" alt="Foto allegata"></a>`:''}
     <div class="meta">📍 ${esc(p.place)}</div>
     <label>${ans.length} rispost${ans.length===1?'a':'e'}</label>
     ${ans.length?ans.map(a=>`<div class="ans ${a.best?'best':''}"><div class="who">${av(a.by)}<b>${esc(user(a.by).n)}</b>${a.d!=null&&a.d<=eraM(p)?'<span class="near">Era lì</span>':''}${a.best?'<span class="near">Migliore</span>':''}</div>
-      <p>${fmtTxt(a.text)}</p>${a.place?`<button class="aplace" data-act="histPlace" data-v="${esc(JSON.stringify(a.place))}"><span>📍</span><span><b>${esc(a.place.name)}</b>${a.place.addr?`<small>${esc(short(a.place.addr)||a.place.addr)}</small>`:''}</span><span class="meta">›</span></button>`:''}${a.photo?`<a href="${esc(a.photo)}" target="_blank" rel="noopener"><img class="aimg" src="${esc(a.photo)}" alt="Foto della risposta" loading="lazy"></a>`:''}<div class="meta">${a.d!=null?'da '+fmtD(a.d)+' dal posto · ':''}${fmtDay(a.t)}</div></div>`).join(''):'<p class="empty">Nessuno ha risposto in tempo.</p>'}
+      <p class="utxt">${fmtTxt(a.text)}</p>${a.place?`<button class="aplace" data-act="histPlace" data-v="${esc(JSON.stringify(a.place))}"><span>📍</span><span><b>${esc(a.place.name)}</b>${a.place.addr?`<small>${esc(short(a.place.addr)||a.place.addr)}</small>`:''}</span><span class="meta">›</span></button>`:''}${a.photo?`<a href="${esc(a.photo)}" target="_blank" rel="noopener"><img class="aimg" src="${esc(a.photo)}" alt="Foto della risposta" loading="lazy"></a>`:''}<div class="meta">${a.d!=null?'da '+fmtD(a.d)+' dal posto · ':''}${fmtDay(a.t)}</div></div>`).join(''):'<p class="empty">Nessuno ha risposto in tempo.</p>'}
     <p class="meta" style="margin-top:12px">Questa discussione è chiusa: non si può più rispondere. Se ti serve ancora, chiedi di nuovo.</p>
     <div class="btns"><button class="sec" data-close>Chiudi</button><button class="pri" data-act="histAgain" data-v="${esc(p.text)}">Chiedi di nuovo qui</button></div>`,'hist');
 }
@@ -2322,7 +2462,196 @@ function openSpot(){
   fillEta($('#spEta'),s);
 }
 
+/* ===== V30: Discussioni (chatpin), dalla specifica MVP v2 dell'11/12 =====
+   Discussioni pubbliche in stile forum, senza luogo e senza scadenza. Le tabelle e le regole stanno in supabase/22: se non ci sono ancora
+   (DISC_OK false) il tasto sulla Mappa mostra «In arrivo» e il resto dell'app resta com'era. Gli elenchi arrivano a pagine da discussion_list(). */
+let DF=new Map(),TF=new Map(),DV=new Set(),DL={},DD=new Map(),DR=new Map(),PT=null,TAGI={},DPREF={r:true,t:true};
+let discTag=null,discTagSort='tag_recent',feedView='pin',friendsView='pin',meList='pin',feedDF='recent',friendsDF='new';
+let dSort='old',dReplyTo=null,dPhoto=null,discRes=[],tagRes=[],discQ='',discT=0,discSeq=0;
+const D_PAGE=20,TITLE_MAX=150,BODY_MAX=2000,REPLY_MAX=1000;
+const cleanTag=t=>String(t||'').toLowerCase().replace(/[^\p{L}\p{N}_]/gu,'').slice(0,30);
+const dWho=id=>id==null?null:id===myId?'me':id;
+const dName=id=>id==null?'utente eliminato':user(dWho(id)).n;
+const dAv=(id,cls='')=>id==null?`<span class="av ${cls}" style="background:#8A94A8">–</span>`:av(dWho(id),cls);
+const dTxt=t=>fmtTxt(t).replace(/data-act="tagSearch" data-v="[^"]*">#([^<]+)</g,(m,w)=>`data-act="discTag" data-v="${esc(cleanTag(w))}">#${w}<`);
+const tagBtns=tags=>(tags||[]).length?`<div class="kws">${tags.map(t=>`<button type="button" class="kw" data-act="discTag" data-v="${esc(t)}">#${esc(t)}</button>`).join('')}</div>`:'';
+async function discLoad(){ // cosa seguo, cosa ho votato e le impostazioni; serve anche a capire se il database è aggiornato
+  const[f,t,v,p]=await Promise.all([sb.from('discussion_follows').select('discussion_id,muted'),sb.from('tag_follows').select('tag,muted').order('tag'),
+    sb.from('discussion_votes').select('reply_id'),sb.from('profiles').select('disc_alert_replies,disc_alert_tags').eq('id',myId)]);
+  const e=[f,t,v,p].find(x=>x.error);
+  if(e){if(/^(42P01|42703|PGRST20[0-9])$/.test(String(e.error.code||'')))DISC_OK=false;return}
+  DISC_OK=true;DF=new Map(f.data.map(x=>[x.discussion_id,x.muted]));TF=new Map(t.data.map(x=>[x.tag,x.muted]));DV=new Set(v.data.map(x=>x.reply_id));
+  const q=p.data[0]||{};DPREF={r:q.disc_alert_replies!==false,t:q.disc_alert_tags!==false}}
+/* ---------- elenchi a pagine ---------- */
+async function dFetch(key,view,arg,more){const L=DL[key]||(DL[key]={rows:null,more:false,err:false});if(L.busy)return;L.busy=true;
+  const off=more&&L.rows?L.rows.length:0,n=more?D_PAGE:Math.max(D_PAGE,Math.min(50,(L.rows||[]).length));
+  const{data,error}=await sb.rpc('discussion_list',{p_view:view,p_arg:arg||null,p_limit:n,p_offset:off});L.busy=false;L.stale=false;
+  if(error){L.err=true;if(!L.rows)L.rows=[]}else{L.err=false;data.forEach(d=>DD.set(d.id,d));L.more=data.length>=n;
+    const ids=more&&L.rows?L.rows.slice():[];data.forEach(d=>{if(!ids.includes(d.id))ids.push(d.id)});L.rows=ids}
+  if(DL[key]===L)render()}
+function dList(key,view,arg,empty,flt){const L=DL[key];if(!L||L.stale)dFetch(key,view,arg);
+  if(!L||!L.rows)return'<p class="meta" style="margin-top:12px">Carico le discussioni…</p>';
+  if(L.err&&!L.rows.length)return`<p class="empty">Discussioni non disponibili ora. <a href="#" data-act="dRetry" data-id="${esc(key)}">Riprova</a></p>`;
+  let l=L.rows.map(id=>DD.get(id)).filter(Boolean);if(flt)l=flt(l);
+  return(l.length?l.map(discCard).join(''):empty)+(L.more?`<button class="sec" style="width:100%" data-act="dMore" data-id="${esc(key)}" data-v="${esc(view+'|'+(arg||''))}">Mostra altre</button>`:'')}
+function dStale(){Object.values(DL).forEach(L=>L.stale=true);PT=null;TAGI={}}
+let discT2=null;
+function discSoon(){clearTimeout(discT2);discT2=setTimeout(()=>{if(!DISC_OK)return;dStale();render();refreshModal()},900)}
+const discCard=d=>`<button class="card dcard" data-act="disc" data-id="${d.id}"><div class="who">${dAv(d.author_id)}<span class="wn"><b>${esc(dName(d.author_id))}</b><span class="meta">${ago(Date.parse(d.created_at))}</span></span></div>
+  <p class="ptxt">${esc(d.title)}</p>${d.body?`<p class="dbody">${esc(d.body.slice(0,220))}</p>`:''}
+  <div class="facts">${d.hidden?'<span class="tag pend">Nascosta: in attesa degli amministratori</span>':''}${(d.tags||[]).map(t=>`<span class="htag" data-act="discTag" data-v="${esc(t)}">#${esc(t)}</span>`).join('')}<span>${d.replies} rispost${d.replies===1?'a':'e'}${d.replies?', ultima '+ago(Date.parse(d.last_at)):''}</span>${d.followers?`<span>${d.followers} segu${d.followers===1?'e':'ono'}</span>`:''}</div></button>`;
+const viewSw=(cur,act,a,b)=>DISC_OK?`<div class="seg vsw" role="group" aria-label="Cosa vedere"><button class="${cur==='pin'?'on':''}" data-act="${act}" data-id="pin" aria-pressed="${cur==='pin'}">${a}</button><button class="${cur==='disc'?'on':''}" data-act="${act}" data-id="disc" aria-pressed="${cur==='disc'}">${b}</button></div>`:'';
+const dOrder=(cur,act,opts)=>`<div class="chips" role="group" aria-label="Ordine">${opts.map(([k,l])=>`<button class="chip ${cur===k?'on':''}" data-act="${act}" data-id="${k}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`;
+const newDiscBtn=()=>'<button class="pri big newdisc" data-act="discNew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nuova discussione</button>';
+/* ---------- sezione Discussioni e pagina dell'hashtag ---------- */
+const tagFollowBtn=t=>{const on=TF.has(t);return`<button class="small ${on?'sec':'pri'}" data-act="tagFollow" data-id="${on?'none':'follow'}" data-v="${esc(t)}">${on?'Seguito ✓':'Segui'}</button>`};
+const tagBell=t=>TF.has(t)?`<button class="small sec" data-act="tagFollow" data-id="${TF.get(t)?'follow':'mute'}" data-v="${esc(t)}" aria-label="${TF.get(t)?'Riattiva gli avvisi':'Silenzia gli avvisi'} di #${esc(t)}">${TF.get(t)?'🔕 Silenziato':'🔔 Avvisi attivi'}</button>`:'';
+function renderDisc(){const v=$('#v-disc');if(!DISC_OK){setTab('map');return}
+  if(discTag){const t=discTag,i=TAGI[t];if(!i){TAGI[t]={};sb.rpc('tag_info',{p_tag:t}).then(r=>{if(r.data&&r.data[0]){TAGI[t]=r.data[0];if(tab==='disc')render()}})}
+    setHTML(v,`<button class="backlink" data-act="discHome">‹ Discussioni</button><h1 class="tagh">#${esc(t)}</h1>
+      <p class="sub">${i&&i.n!=null?`${i.n} discussion${i.n===1?'e':'i'} · ${i.followers} ${i.followers===1?'persona lo segue':'persone lo seguono'}`:'…'}</p>
+      <div class="acts" style="margin-bottom:12px">${tagFollowBtn(t)}${tagBell(t)}<button class="small sec" data-act="discNew" data-v="${esc(t)}">+ Nuova qui</button></div>
+      ${dOrder(discTagSort,'discTagSort',[['tag_recent','Recenti'],['tag_hot','Popolari']])}
+      ${dList('tag|'+discTagSort+'|'+t,discTagSort,t,`<p class="empty">Ancora nessuna discussione con #${esc(t)}. Aprila tu.</p>`)}`);return}
+  if(!PT){PT=[];sb.rpc('popular_tags',{p_limit:10}).then(r=>{if(r.data){PT=r.data;if(tab==='disc')render()}})}
+  setHTML(v,`<button class="backlink" data-act="tab" data-id="map">‹ Mappa</button><h1>Discussioni</h1><p class="sub">Domande e argomenti senza un luogo: restano nel tempo e chiunque può rispondere</p>
+    ${newDiscBtn()}
+    ${PT.length?`<div class="sec-t">Hashtag popolari</div><div class="box2">${PT.slice(0,6).map(x=>`<div class="row"><div class="pick" data-act="discTag" data-v="${esc(x.tag)}"><div><b>#${esc(x.tag)}</b><div class="meta">${x.n} discussion${x.n===1?'e':'i'}${x.followers?' · '+x.followers+' segu'+(x.followers===1?'e':'ono'):''}</div></div></div>${tagFollowBtn(x.tag)}</div>`).join('')}</div>`:''}
+    <div class="sec-t">In tendenza <span class="meta" style="font-weight:400">ultimi 7 giorni</span></div>
+    ${dList('hot','hot','','<p class="empty">Ancora niente in tendenza. Apri tu la prima discussione.</p>')}
+    <div class="sec-t">Più recenti</div>${dList('recent','recent','','<p class="empty">Nessuna discussione per ora.</p>')}`)}
+const D_EMPTY='<p class="empty">Nessuna discussione per ora. <a href="#" data-act="discNew">Aprine una</a></p>';
+const D_FOLLOW_EMPTY='<p class="empty">Segui un hashtag per vedere qui le discussioni. <a href="#" data-act="chatroom">Guarda quelli popolari</a></p>';
+const feedDisc=()=>dOrder(feedDF,'feedDF',[['recent','Recenti'],['hot','Popolari'],['followed','Seguiti']])+`<div class="plist">${dList(feedDF,feedDF,'',feedDF==='followed'?D_FOLLOW_EMPTY:D_EMPTY)}</div>`;
+const friendsDisc=q=>dList('friends','friends','',`<p class="empty">I tuoi amici non hanno ancora aperto discussioni né risposto.</p>`,l=>{const n=norm(q||'');if(n)l=l.filter(d=>norm(d.title+' '+d.body+' '+(d.tags||[]).join(' ')+' '+dName(d.author_id)).includes(n));
+  return friendsDF==='hot'?l.slice().sort((a,b)=>(b.replies*3+b.followers*2)-(a.replies*3+a.followers*2)):l});
+function myDisc(){return newDiscBtn()+dList('mine','mine','','<p class="meta">Qui trovi le discussioni che apri e quelle che segui.</p>')+tagRows()}
+const tagRows=()=>`<div class="sec-t">Hashtag che segui</div><div class="box2">${[...TF.keys()].map(t=>`<div class="row"><div class="pick" data-act="discTag" data-v="${esc(t)}"><b>#${esc(t)}</b></div>${tagBell(t)}<button class="small sec" data-act="tagFollow" data-id="none" data-v="${esc(t)}">Non seguire</button></div>`).join('')||'<div class="row"><div class="meta">Nessuno per ora: apri un hashtag e tocca Segui per ricevere un avviso a ogni nuova discussione.</div></div>'}</div>`;
+const discSettings=()=>!DISC_OK?'':`<div class="sec-t">Discussioni</div><div class="box2">
+  ${[['disc_alert_replies',DPREF.r,'Risposte alle discussioni','Quelle che hai aperto o che segui: un avviso alla prima risposta, poi uno ogni 3. Le menzioni con @ arrivano sempre.'],['disc_alert_tags',DPREF.t,'Nuove discussioni negli hashtag seguiti','Al massimo 5 avvisi al giorno per hashtag.']].map(([k,on,t,m])=>`<div class="row"><div><b>${t}</b><div class="meta">${m}</div></div><button class="sw ${on?'on':''}" data-act="discPref" data-id="${k}" role="switch" aria-checked="${on}" aria-label="${t}"></button></div>`).join('')}</div>${tagRows()}`;
+/* ---------- pagina della discussione ---------- */
+async function openDisc(id,cached){
+  if(!DISC_OK){toast('Le Discussioni arrivano con il prossimo aggiornamento del database');return}
+  if(openId!==id||modalKind!=='disc'){dReplyTo=null;dPhoto=null;dSort='old'}
+  if(cached&&DD.has(id)&&DR.has(id))drawDisc(id);else{if(modalKind!=='disc'||openId!==id){openModal('<p class="meta">Carico…</p>','disc');openId=id}}
+  const[d,r]=await Promise.all([sb.from('discussions').select('*').eq('id',id),sb.from('discussion_replies').select('*').eq('discussion_id',id).order('created_at',{ascending:true}).limit(500)]);
+  if(modalKind!=='disc'||openId!==id)return;
+  if(d.error||r.error){if(!DR.has(id)){closeModal();toast('Non riesco ad aprire la discussione, riprova')}return}
+  if(!d.data.length){closeModal();DD.delete(id);toast('Questa discussione non è più disponibile');return}
+  DD.set(id,d.data[0]);DR.set(id,r.data);const ta=$('#dText');if(cached&&ta&&document.activeElement===ta&&ta.value)return; // mentre scrivi non ridisegno
+  keepScroll=!!cached;try{drawDisc(id)}finally{keepScroll=false}}
+function replyHtml(a,d,child,pin){const me_=a.author_id===myId,u=user(dWho(a.author_id)),best=a.id===d.best_reply_id,voted=DV.has(a.id);
+  return`<div class="ans ${best?'best':''} ${child?'child':''}"><div class="who"><span class="who" data-act="profile" data-id="${esc(dWho(a.author_id))}">${dAv(a.author_id)}<b>${esc(u.n)}</b></span>${a.author_id===d.author_id?'<span class="near">Autore</span>':''}${best?'<span class="near">Migliore</span>':''}${a.hidden?'<span class="tag pend">Nascosta</span>':''}</div>
+    <p class="utxt">${dTxt(a.body)}</p>${safeImg(a.photo_url)?`<a href="${esc(a.photo_url)}" target="_blank" rel="noopener"><img class="aimg" src="${esc(a.photo_url)}" alt="Foto della risposta" loading="lazy"></a>`:''}
+    <div class="meta">${ago(Date.parse(a.created_at))}${a.edited_at?' · modificato':''}</div>
+    ${pin?'':`<div class="acts">${me_?`<button disabled>▲ Utile ${a.votes}</button>`:`<button class="${voted?'on':''}" data-act="dVote" data-id="${a.id}" aria-pressed="${voted}">▲ Utile ${a.votes}</button>`}<button data-act="dReplyTo" data-id="${a.id}">Rispondi</button>
+      ${d.author_id===myId&&!a.hidden?`<button data-act="dBest" data-id="${best?'':a.id}">${best?'Togli migliore':'Segna migliore'}</button>`:''}
+      ${me_?`<button data-act="dEditReply" data-id="${a.id}">Modifica</button><button class="red" data-act="dDelReply" data-id="${a.id}">Elimina</button>`:`<button data-act="flag" data-id="discussion_reply" data-v="${a.id}">Segnala</button>`}</div>`}</div>`}
+function drawDisc(id){const d=DD.get(id),rs=DR.get(id)||[];if(!d)return;const mine=d.author_id===myId,fol=DF.has(id),mut=DF.get(id)===true;
+  const ids=new Set(rs.map(a=>a.id)),kids=p=>rs.filter(a=>a.parent_id===p.id),best=rs.find(a=>a.id===d.best_reply_id);
+  let top=rs.filter(a=>!a.parent_id||!ids.has(a.parent_id));
+  if(dSort==='top')top=top.slice().sort((a,b)=>(b.votes-a.votes)||(Date.parse(a.created_at)-Date.parse(b.created_at)));
+  if(best&&top.includes(best))top=[best,...top.filter(a=>a!==best)];
+  const to=dReplyTo&&rs.find(a=>a.id===dReplyTo),draft=openId===id&&$('#dText')?$('#dText').value:'';
+  openModal(`<div class="who" ${d.author_id?`data-act="profile" data-id="${esc(dWho(d.author_id))}"`:''}>${dAv(d.author_id)}<div><b>${esc(dName(d.author_id))}</b><div class="meta">${ago(Date.parse(d.created_at))}${d.edited_at?' · modificato':''}</div></div></div>
+    ${d.hidden?'<div class="sospend"><b>Nascosta dopo 3 segnalazioni.</b> Gli amministratori decidono se renderla di nuovo visibile.</div>':''}
+    <h3>${esc(d.title)}</h3>${d.body?`<p class="utxt">${dTxt(d.body)}</p>`:''}
+    ${(d.photos||[]).filter(safeImg).map(p=>`<a href="${esc(p)}" target="_blank" rel="noopener"><img class="timg" src="${esc(p)}" alt="Foto allegata"></a>`).join('')}
+    ${tagBtns(d.tags)}
+    <div class="acts" style="margin-top:12px">${mine?'':`<button class="${fol?'on':''}" data-act="dFollow" data-id="${fol?'none':'follow'}">${fol?'Segui ✓':'Segui'}</button>`}
+      ${fol?`<button data-act="dFollow" data-id="${mut?'follow':'mute'}" aria-label="${mut?'Riattiva gli avvisi':'Silenzia gli avvisi'}">${mut?'🔕 Silenziata':'🔔 Avvisi attivi'}</button>`:''}<button data-act="dShare" data-id="${id}">↗ Condividi</button>
+      ${mine?`<button data-act="discEdit" data-id="${id}">Modifica</button><button class="red" data-act="dDel" data-id="${id}">Elimina</button>`:`<button data-act="flag" data-id="discussion" data-v="${id}">Segnala</button>`}</div>
+    <div class="dhead"><b>${rs.length} rispost${rs.length===1?'a':'e'}</b>${rs.length>1?`<div class="seg"><button class="${dSort==='old'?'on':''}" data-act="dSort" data-id="old">In ordine</button><button class="${dSort==='top'?'on':''}" data-act="dSort" data-id="top">Più utili</button></div>`:''}</div>
+    ${best&&!top.includes(best)?`<div class="meta" style="margin-top:8px">In evidenza</div>${replyHtml(best,d,false,true)}`:''}
+    ${top.length?top.map(a=>replyHtml(a,d)+kids(a).map(k=>replyHtml(k,d,true)).join('')).join(''):'<p class="empty">Ancora nessuna risposta. Comincia tu.</p>'}
+    <div class="composer">${to?`<div class="ansplace-sel"><span>Rispondi a <b>${esc(dName(to.author_id))}</b></span><button data-act="dReplyTo" data-id="">Annulla</button></div>`:''}
+      <textarea id="dText" maxlength="${REPLY_MAX}" aria-label="Scrivi una risposta" placeholder="Scrivi una risposta…">${esc(draft)}</textarea><div class="photo-pick" id="dPick"></div>
+      <div class="btns"><button class="sec" data-close>Chiudi</button><button class="pri" data-act="dSend" data-id="${id}">Rispondi</button></div></div>`,'disc');
+  openId=id;const ta=$('#dText');if(ta&&!ta._b){ta._b=true;if(ta.value!==draft)ta.value=draft;bindPhoto($('#dPick'),b=>dPhoto=b,dPhoto,'Aggiungi una foto')}
+  bindMentions(ta,()=>({part:[d.author_id,...rs.map(a=>a.author_id)].filter(x=>x&&x!==myId)}))}
+async function discUpload(blob){const path=`${myId}/${Date.now()}-${Math.random().toString(36).slice(2,6)}.jpg`,up=await sb.storage.from('disc-photos').upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000'});
+  if(up.error){toast('Foto non caricata: '+up.error.message);return null}return sb.storage.from('disc-photos').getPublicUrl(path).data.publicUrl}
+async function dCall(fn,args,ok){const{data,error}=await sb.rpc(fn,args);if(error){toast(netErr(error)&&!error.code?'Connessione assente: riprova':error.message);return null}if(ok)toast(ok);return data??true}
+/* ---------- nuova discussione e modifica ---------- */
+function openDiscForm(d,tag0){const lock=!!d&&d.replies>0,tags=d?[...(d.tags||[])]:tag0?[tag0]:[];let photos=[],sug=[],busyT=0,sq=0;
+  openModal(`<h3>${d?'Modifica la discussione':'Nuova discussione'}</h3><p class="meta">${lock?'Ci sono già risposte: titolo e hashtag sono bloccati, puoi cambiare il testo.':'Non serve un luogo e non scade. Se vuoi indicare una zona usa un hashtag, per esempio #bergamo.'}</p>
+    <form id="dForm" novalidate><label for="dTitle">Titolo <span class="meta" id="dCnt" style="font-weight:400"></span></label><input id="dTitle" maxlength="${TITLE_MAX}" placeholder="Es. Dove si gioca a burraco a Bergamo?" value="${esc(d?d.title:'')}" ${lock?'disabled':''}>
+    <label for="dBody">Testo <span class="meta" style="font-weight:400">· facoltativo</span></label><textarea id="dBody" maxlength="${BODY_MAX}" placeholder="Aggiungi i dettagli">${esc(d?d.body:'')}</textarea>
+    ${lock?'':`<label for="dTag">Hashtag <span class="meta" style="font-weight:400">· facoltativi, al massimo 5</span></label><div class="kws" id="dTags"></div>
+      <div class="tagin"><input id="dTag" maxlength="31" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="#burraco"><button type="button" class="sec" id="dTagAdd">Aggiungi</button></div><div class="kws" id="dSug" aria-live="polite"></div>`}
+    ${d?'':'<label>Foto <span class="meta" style="font-weight:400">· facoltative, al massimo 2</span></label><div class="photo-pick" id="dP0"></div><div class="photo-pick hide" id="dP1"></div>'}
+    <div class="btns"><button type="button" class="sec" ${d?`data-act="disc" data-id="${d.id}"`:'data-close'}>Annulla</button><button class="pri">${d?'Salva':'Pubblica'}</button></div></form>`,'discform');
+  const f=$('#dForm'),ti=$('#dTitle'),inp=$('#dTag');
+  bindMentions($('#dBody'),()=>({part:[]}));
+  if(!d){bindPhoto($('#dP0'),b=>{photos[0]=b;$('#dP1').classList.toggle('hide',!b&&!photos[1])},null,'Aggiungi una foto');bindPhoto($('#dP1'),b=>photos[1]=b,null,'Aggiungi la seconda foto')}
+  const draw=()=>{if(lock)return;$('#dTags').innerHTML=tags.map(t=>`<button type="button" class="kw on" data-rm="${esc(t)}" aria-label="Togli #${esc(t)}">#${esc(t)} ×</button>`).join('');
+    const s=sug.filter(x=>!tags.includes(x.tag)).slice(0,6);$('#dSug').innerHTML=s.length&&tags.length<5?`<span class="meta">${inp.value.trim()?'Già usati:':'Suggeriti dal titolo:'}</span>`+s.map(x=>`<button type="button" class="kw" data-add="${esc(x.tag)}">#${esc(x.tag)} <small>${x.n}</small></button>`).join(''):''};
+  const add=t=>{t=cleanTag(t);if(t.length<2)return false;if(tags.includes(t))return true;if(tags.length>=5){toast('Al massimo 5 hashtag');return false}tags.push(t);return true};
+  const ask=()=>{clearTimeout(busyT);const n=++sq;busyT=setTimeout(async()=>{const w=cleanTag(inp.value),ws=[...new Set(ti.value.split(/[^\p{L}\p{N}_]+/u).map(cleanTag).filter(x=>x.length>2))];
+      if(!w&&!ws.length){sug=[];draw();return}
+      const{data}=await sb.rpc('popular_tags',w?{p_prefix:w,p_limit:6}:{p_words:ws,p_limit:6});if(n!==sq||!$('#dSug'))return;sug=data||[];draw()},300)};
+  const cnt=()=>{const l=TITLE_MAX-ti.value.length;$('#dCnt').textContent=l<40?'· ancora '+l:''};
+  ti.addEventListener('input',()=>{cnt();if(!lock&&!inp.value)ask()});cnt();
+  if(!lock){const take=()=>{if(add(inp.value)){inp.value='';sug=[]}draw();ask()};
+    inp.addEventListener('input',()=>{if(/[\s,]$/.test(inp.value)){take();return}ask()});inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();take()}});
+    $('#dTagAdd').onclick=take;$('#dTags').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){tags.splice(tags.indexOf(b.dataset.rm),1);draw()}};
+    $('#dSug').onclick=e=>{const b=e.target.closest('[data-add]');if(b){add(b.dataset.add);inp.value='';draw();ask()}};draw();if(ti.value)ask()}
+  f.onsubmit=async e=>{e.preventDefault();const title=ti.value.trim(),body=$('#dBody').value.trim(),b=f.querySelector('.pri');if(!title){toast('Il titolo è obbligatorio');ti.focus();return}
+    if(!lock){if(inp.value.trim()&&!add(inp.value))return;
+      for(const m of (title+' '+body).matchAll(/(?:^|\s)#([\p{L}\p{N}_]{2,30})/gu))if(tags.length<5)add(m[1])} // gli hashtag scritti nel testo valgono come hashtag
+    b.disabled=true;b.textContent='Salvo…';const stop=()=>{b.disabled=false;b.textContent=d?'Salva':'Pubblica'};
+    if(d){if(await dCall('edit_discussion',{p_id:d.id,p_title:title,p_body:body,p_tags:tags},'Discussione modificata')===null){stop();return}dStale();openDisc(d.id);return}
+    const urls=[];for(const p of photos.filter(Boolean)){b.textContent='Carico le foto…';const u=await discUpload(p);if(!u){stop();return}urls.push(u)}
+    const id=await dCall('create_discussion',{p_title:title,p_body:body,p_tags:tags,p_photos:urls},'Discussione pubblicata ✓');if(id===null){stop();return}
+    DF.set(id,false);dStale();render();openDisc(id)};
+  setTimeout(()=>{const x=lock?$('#dBody'):ti;if(x)x.focus()},60)}
+/* ---------- ricerca: gruppi Discussioni e Hashtag ---------- */
+function discSearch(q){clearTimeout(discT);const s=q.replace(/^#/,'').trim(),n=++discSeq;if(!DISC_OK||s.length<2){discRes=[];tagRes=[];discQ='';return}
+  discT=setTimeout(async()=>{const tagQ=cleanTag(q);const[a,b]=await Promise.all([sb.rpc('discussion_list',{p_view:'search',p_arg:s,p_limit:30,p_offset:0}),tagQ.length>1?sb.rpc('popular_tags',{p_prefix:tagQ,p_limit:5}):{data:[]}]);
+    if(n!==discSeq||!$('#q'))return;discRes=a.data||[];discRes.forEach(d=>DD.set(d.id,d));tagRes=b.data||[];discQ=q;if(srDraw)srDraw()},350)}
+const srDisc=(q,show)=>{if(!DISC_OK)return'';
+  const l=srAll==='disc'&&srSort==='new'?discRes.slice().sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at)):discRes;
+  const D=show('disc')&&discRes.length?(srAll==='disc'?srTop('Discussioni',['rel','new']):srHead('disc','Discussioni',discRes.length))+(srAll==='disc'?l:l.slice(0,SR_N)).map(d=>sresRow('disc',d.id,'💬',esc(d.title),`${d.replies} rispost${d.replies===1?'a':'e'} · ${ago(Date.parse(d.last_at))}${(d.tags||[]).length?' · '+d.tags.slice(0,3).map(t=>'#'+esc(t)).join(' '):''}`)).join(''):'';
+  const T=!srAll&&tagRes.length?`<label>Hashtag</label>`+tagRes.map(t=>`<div class="sres" data-act="discTag" data-v="${esc(t.tag)}" role="button" tabindex="0"><span class="ic">#</span><div class="tx"><b>#${esc(t.tag)}</b><div class="meta">${t.n} discussion${t.n===1?'e':'i'}</div></div><span class="meta">›</span></div>`).join(''):'';
+  return D+T};
+const discActions={
+  disc:id=>openDisc(id),discHome:()=>{discTag=null;setTab('disc');$('#v-disc').scrollTop=0},
+  discTag:(_,v)=>{const t=cleanTag(v);if(!t||!DISC_OK)return;closeModal();discTag=t;discTagSort='tag_recent';TAGI={};setTab('disc');$('#v-disc').scrollTop=0},
+  discTagSort:k=>{discTagSort=k;render()},discNew:(_,v)=>openDiscForm(null,v?cleanTag(v):null),discEdit:id=>{const d=DD.get(id);if(d)openDiscForm(d)},
+  dRetry:k=>{delete DL[k];render()},dMore:(k,v,btn)=>{const i=v.indexOf('|');if(btn){btn.disabled=true;btn.textContent='Carico…'}return dFetch(k,v.slice(0,i),v.slice(i+1),true)},
+  feedView:v=>{feedView=v;render()},friendsView:v=>{friendsView=v;render()},meList:v=>{meList=v;render()},feedDF:k=>{feedDF=k;render()},friendsDF:k=>{friendsDF=k;render()},
+  dSort:k=>{dSort=k;drawDisc(openId)},
+  dReplyTo:id=>{dReplyTo=id||null;keepScroll=true;try{drawDisc(openId)}finally{keepScroll=false}const t=$('#dText');if(t&&id)t.focus()},
+  dSend:async(id,_,btn)=>{const ta=$('#dText'),t=ta.value.trim();if(!t){toast(dPhoto?'Scrivi anche due parole: la foto è in più':'Scrivi la risposta');ta.focus();return}
+    btn.disabled=true;btn.textContent=dPhoto?'Carico la foto…':'Invio…';const stop=()=>{btn.disabled=false;btn.textContent='Rispondi'};
+    let url=null;if(dPhoto){url=await discUpload(dPhoto);if(!url){stop();return}}
+    if(await dCall('add_discussion_reply',{p_discussion:id,p_body:t,p_parent:dReplyTo,p_photo_url:url},'Risposta pubblicata ✓')===null){stop();return}
+    ta.value='';ta.blur();dPhoto=null;dReplyTo=null;$('#mbox')._h=null;dStale();render();await openDisc(id,true)},
+  dVote:async id=>{const rs=DR.get(openId)||[],a=rs.find(x=>x.id===id);if(!a)return;const on=!DV.has(id),set=v=>{v?DV.add(id):DV.delete(id);a.votes+=v?1:-1;keepScroll=true;try{drawDisc(openId)}finally{keepScroll=false}};
+    set(on);if(await dCall('vote_discussion_reply',{p_id:id,p_on:on})===null)set(!on)},
+  dBest:async rid=>{const id=openId;if(await dCall('set_discussion_best',{p_id:id,p_reply:rid||null},rid?'Risposta migliore scelta: resta in alto':'Tolta')!==null)openDisc(id,true)},
+  dFollow:async st=>{const id=openId,was=DF.has(id),m=DF.get(id);st==='none'?DF.delete(id):DF.set(id,st==='mute');drawDisc(id);
+    if(await dCall('set_discussion_follow',{p_id:id,p_state:st},st==='follow'?'Ricevi un avviso alla prima risposta, poi ogni 3':st==='mute'?'Silenziata: niente più avvisi da qui':'Non segui più')===null){was?DF.set(id,m):DF.delete(id);drawDisc(id)}else dStale()},
+  dMute:async id=>{if(await dCall('set_discussion_follow',{p_id:id,p_state:'mute'},'Discussione silenziata')!==null)DF.set(id,true)},
+  tagFollow:async(st,t)=>{const was=TF.has(t),m=TF.get(t);st==='none'?TF.delete(t):TF.set(t,st==='mute');render();
+    if(await dCall('set_tag_follow',{p_tag:t,p_state:st},st==='follow'?'Segui #'+t+': un avviso per ogni nuova discussione':st==='mute'?'#'+t+' silenziato':'Non segui più #'+t)===null)was?TF.set(t,m):TF.delete(t);else dStale();render()},
+  discPref:async k=>{const key=k==='disc_alert_replies'?'r':'t',on=!DPREF[key];DPREF[key]=on;render();const{error}=await sb.from('profiles').update({[k]:on}).eq('id',myId);if(error){DPREF[key]=!on;render();toast('Non salvato: '+error.message)}},
+  dShare:async id=>{const d=DD.get(id);if(!d)return;const url=APP_URL+'#disc='+id,text='Discussione: '+d.title;
+    try{if(navigator.share){await navigator.share({title:'App Locale',text,url});return}await navigator.clipboard.writeText(text+'\n'+url);toast('Link copiato: incollalo dove vuoi')}catch(e){if(e&&e.name!=='AbortError')toast('Non riesco a condividere da qui')}},
+  dDel:id=>{const d=DD.get(id),oth=(DR.get(id)||[]).some(a=>a.author_id!==myId);openModal(`<h3>Eliminare la discussione?</h3><p class="meta">${oth?'Ci sono risposte di altri: titolo, testo e risposte restano leggibili, ma il tuo nome diventa «utente eliminato» e le foto spariscono.':'Non ci sono risposte di altri: si cancella tutto.'} Non si può annullare.</p>
+    <div class="btns"><button class="sec" data-act="disc" data-id="${id}">Annulla</button><button class="pri" style="background:var(--alert)" data-act="dDelOk" data-id="${id}">Elimina</button></div>`,'discdel')},
+  dDelOk:async id=>{const r=await dCall('delete_discussion',{p_id:id});if(r===null)return;toast(r==='resta'?'Il tuo nome è stato tolto dalla discussione':'Discussione eliminata');DF.delete(id);DD.delete(id);DR.delete(id);closeModal();dStale();render()},
+  dDelReply:async(rid)=>{const id=openId;if(await dCall('delete_discussion_reply',{p_id:rid},'Risposta eliminata')!==null){dStale();openDisc(id,true)}},
+  dEditReply:rid=>{const id=openId,a=(DR.get(id)||[]).find(x=>x.id===rid);if(!a)return;openModal(`<h3>Modifica la risposta</h3><textarea id="dEd" maxlength="${REPLY_MAX}">${esc(a.body)}</textarea>
+    <div class="btns"><button class="sec" data-act="disc" data-id="${id}">Annulla</button><button class="pri" data-act="dEditOk" data-id="${rid}" data-v="${id}">Salva</button></div>`,'discedit')},
+  dEditOk:async(rid,id)=>{const t=$('#dEd').value.trim();if(!t){toast('Scrivi qualcosa: il testo è vuoto');return}if(await dCall('edit_discussion_reply',{p_id:rid,p_body:t},'Risposta modificata')!==null)openDisc(id)}
+};
+/* strisciando verso sinistra un avviso di una discussione compare «Silenzia» */
+(()=>{let r=null,x0=0,y0=0;document.addEventListener('touchstart',e=>{r=e.target.closest&&e.target.closest('.nrow.canmute');if(r){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
+  document.addEventListener('touchend',e=>{if(!r)return;const t=e.changedTouches[0],dx=t.clientX-x0;if(Math.abs(t.clientY-y0)<30&&Math.abs(dx)>40){r.classList.toggle('open',dx<0);if(e.cancelable)e.preventDefault()}r=null},{passive:false})})();
+
 /* ---------- azioni ---------- */
+const centerChip=v=>{const c=document.querySelector(v+' [aria-label="Ordine"] .chip.on');if(c&&c.scrollIntoView)c.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})};
 const actions={
   thread:id=>openThread(id),place:id=>openPlace(id),group:id=>openGroup(id),
   ask:()=>openAsk(null),askPlace:(id,v)=>openAsk(id,v),search:()=>openSearch(),
@@ -2330,10 +2659,7 @@ const actions={
     const n=withD(db.places).sort((a,b)=>a.d-b.d)[0];if(n&&n.d<400)openPlace(n.id);else openAsk(null)},
   // V24: il puntatore stringe la mappa sulla mia posizione e apre «Chiedi a chi è qui» (idea di Giovanni del 10/12)
   locate:()=>{if(!me){if(geoState!=='ok'){setTab('map');setSheet('min');renderGeoCard()}toast(geoState==='denied'?'Serve il permesso di posizione: guarda le istruzioni nel pannello':'Posizione non ancora trovata');return}
-    followMe=true;syncFollowBtn();lastFollow={...me};selPin=null;spotSel=null;tapAskOff();ml.easeTo({center:[me.lng,me.lat],zoom:Math.max(ml.getZoom(),16),duration:700});
-    // V25: il puntatore centra solo la mappa (prima apriva sempre Chiedi); la scorciatoia «Chiedi qui» resta 6 secondi
-    const h=$('#askHint');h.classList.remove('hide');clearTimeout(actions._askT);actions._askT=setTimeout(()=>h.classList.add('hide'),6000)},
-  askHere:()=>{$('#askHint').classList.add('hide');clearTimeout(actions._askT);openAsk(null)},
+    followMe=true;syncFollowBtn();lastFollow={...me};selPin=null;spotSel=null;tapAskOff();ml.easeTo({center:[me.lng,me.lat],zoom:Math.max(ml.getZoom(),16),duration:700});renderMapUi()}, // V29: il puntatore centra solo la mappa (tolta la scorciatoia «Chiedi qui», doppione di «+ Chiedi»)
   tapAsk:()=>{const t=tapAt;tapAskOff();if(t)pickAt(t.lat,t.lng)},
   geoRetry:()=>retryGeo(),
   meView:v=>{meView=v==='settings'?'settings':'profile';renderMe();scrollTo({top:0});const vm=$('#v-me');if(vm)vm.scrollTop=0},
@@ -2341,7 +2667,7 @@ const actions={
   replyTo:(ta,id)=>mentionInto($('#'+ta),id),
   moreT:(_,__,el)=>{const m=$('#moreMenu');if(!m)return;m.classList.toggle('hide');const b=document.querySelector('[data-act="moreT"]');if(b)b.setAttribute('aria-expanded',String(!m.classList.contains('hide')))},
   pickMap:()=>startPick(),ansBack:()=>{searchMode='';if(openId&&db.posts.some(x=>x.id===openId))openThread(openId);else closeModal()},pickCancel:()=>stopPick(),
-  hist:id=>openHist(id),histPlace:(_,v)=>{try{const pl=JSON.parse(v);focusSpot({...pl,type:'pin',bbox:[],src:'ans'})}catch(e){}},
+  hist:id=>openHist(id),srAll:k=>{srAll=k||'';srSort='rel';if(srDraw)srDraw();const b=$('#mbox');if(b)b.scrollTop=0},srSort:k=>{srSort=k;if(srDraw)srDraw()},histPlace:(_,v)=>{try{const pl=JSON.parse(v);focusSpot({...pl,type:'pin',bbox:[],src:'ans'})}catch(e){}},
   histAgain:(_,v)=>{if(histAgain){closeModal();map.setView([histAgain.lat,histAgain.lng],15);openAsk(null,v,histAgain)}},
   zonePlace:id=>{const pl=db.places.find(x=>x.id===id);if(!pl)return;if(ZONES.some(z=>dist(z,pl)<300)){toast('Segui già questa zona');return}
     openZoneNew({name:pl.name,lat:pl.lat,lng:pl.lng,where:pl.name,big:false})},
@@ -2356,8 +2682,13 @@ const actions={
     if(!simMode&&gpsPos){setMe(gpsPos.lat,gpsPos.lng,gpsPos.acc);maybeShare(true)}
     toast(simMode?'Tocca la mappa per spostarti: amici e avvisi continuano a vedere la tua posizione vera':'Torno al GPS')},
   sheet:()=>{const sh=$('#sheet');if(sh._drag&&now()-sh._drag<400)return;const st=sheetState();setSheet(st==='min'?'mid':st==='mid'?'max':'min')},
-  tab:id=>{closeModal();setTab(id)},
-  feedF:id=>{feedF=id;render();if(id==='hist'){HIST=null;loadHist()}const c=document.querySelector('#v-feed .chip.on');if(c&&c.scrollIntoView)c.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})},feedCat:id=>{feedCat=id;render()},
+  tab:id=>{closeModal();if(id==='map'){goMap();return}if(id==='settings'){meView='settings';setTab('me');return}if(id==='me')meView='profile';setTab(id);if(id==='friends'){const v=$('#v-friends');if(v)v.scrollTop=0}},
+  feedF:id=>{if(feedF===id)return;feedF=id;if(id==='hist'){HIST=null;loadHist()}render();centerChip('#v-feed')},
+  friendsF:id=>{if(friendsF===id)return;friendsF=id;if(id==='hist'){HIST=null;loadHist()}render();centerChip('#v-friends')},
+  feedCat:id=>{feedCats.has(id)?feedCats.delete(id):feedCats.add(id);render()},friendsCat:id=>{friendsCats.has(id)?friendsCats.delete(id):friendsCats.add(id);render()},
+  histRetry:()=>{HIST=null;render();loadHist()},listReset:t=>{listReset(t);render()},
+  // V29: 📍 nelle schede di Feed e Amici: la mappa va sul pin e lo mostra nella tendina
+  feedMap:id=>{closeModal();typeView=null;setTab('map');actions.pinGo(id)},
   readAll:async()=>{db.notifs.forEach(n=>n.read=true);save();const un=NOTIFS.filter(n=>!n.read),ids=un.map(n=>n.dbId);clearBadge();
     if(ids.length)await quick(()=>{un.forEach(n=>n.read=true);return()=>un.forEach(n=>n.read=false)},sb.from('notifications').update({read_at:iso(now())}).in('id',ids));else render()},
   report:async(id,v)=>{if(await run(sb.from('place_reports').insert({place_id:id,status:v,author_id:myId}),'Grazie! Segnalazione “'+REP[v].l+'” salvata'))openPlace(id)},
@@ -2387,14 +2718,14 @@ const actions={
     closeModal();toast('Grazie, segnalazione inviata agli amministratori')},
   block:async by=>{const n=user(by).n;
     if(!isUuid(by)){if(!db.blocked.includes(by))db.blocked.push(by);save();closeModal();toast(n+' (esempio) nascosto');reloadSoon();return}
-    if(await run(sb.from('user_blocks').insert({blocker:myId,blocked:by}),n+' bloccato: non vedi più i suoi contenuti'))closeModal()},
+    if(await run(sb.from('user_blocks').insert({blocker:myId,blocked:by}),n+' bloccato: non vedi più i suoi contenuti')){closeModal();DL={};DR.clear();render()}},
   unblock:async by=>{if(!isUuid(by)){db.blocked=db.blocked.filter(x=>x!==by);save();reloadSoon();return}
     await run(sb.from('user_blocks').delete().eq('blocker',myId).eq('blocked',by),'Sbloccato')},
   blockedList:()=>{const all=[...BLOCKS,...db.blocked];
     openModal(`<h3>Utenti bloccati</h3>${all.length?all.map(b=>`<div class="row">${av(b)}<div><b>${esc(user(b).n)}</b></div><button class="small sec" data-act="unblock" data-id="${esc(b)}">Sblocca</button></div>`).join(''):'<p class="empty">Nessun utente bloccato.</p>'}
       <div class="btns"><button class="pri" data-close>Fatto</button></div>`,'blocked')},
-  modRemove:async id=>{if(await run(sb.rpc('moderate_report',{p_id:id,p_action:'rimuovi'}),'Contenuto rimosso'))loadReports()},
-  modIgnore:async id=>{if(await run(sb.rpc('moderate_report',{p_id:id,p_action:'ignora'}),'Segnalazione chiusa'))loadReports()},
+  modRemove:async id=>{if(await run(sb.rpc('moderate_report',{p_id:id,p_action:'rimuovi'}),'Contenuto rimosso')){dStale();loadReports()}},
+  modIgnore:async id=>{if(await run(sb.rpc('moderate_report',{p_id:id,p_action:'ignora'}),'Segnalazione chiusa')){dStale();loadReports()}},
   del:async id=>{closeModal();await run(sb.from('posts').delete().eq('id',id),'Eliminata')},
   delA:async(id,v)=>{if(await run(sb.from('answers').delete().eq('id',v),'Risposta eliminata'))openThread(id)},
   sendAns:async(id,_,btn)=>{const ta=$('#ansText'),t=ta.value.trim();if(!t){toast('Scrivi la risposta (la foto è in più)');return}if(btn){btn.disabled=true;btn.textContent=ansPhoto?'Carico la foto…':'Invio…'}
@@ -2488,20 +2819,23 @@ const actions={
   fDecline:k=>{delete db.friends[k];save();render()},
   fRemove:k=>{delete db.friends[k];save();render()},
   fAdd:k=>{db.friends[k]='sent';save();toast('Richiesta inviata a '+U[k].n);render();
-    setTimeout(()=>{if(db.friends[k]==='sent'){db.friends[k]='friend';db.notifs.push({id:uid(),text:U[k].n+' ha accettato la tua richiesta di amicizia',t:now(),read:false,tab:'me'});save();render()}},7000)},
-  react:async(id,kind)=>{const p=db.posts.find(x=>x.id===id);if(!p)return;const on=kind==='confirm'?p.myConfirm:p.myResolve,sos=p.type==='s';
+    setTimeout(()=>{if(db.friends[k]==='sent'){db.friends[k]='friend';db.notifs.push({id:uid(),text:U[k].n+' ha accettato la tua richiesta di amicizia',t:now(),read:false,tab:'friends'});save();render()}},7000)},
+  react:async(id,kind)=>{const p=db.posts.find(x=>x.id===id);if(!p)return;if(p.resolved&&!(p.mine&&kind==='resolved')){toast('Questo pin è già chiuso');return} // V29
+    const on=kind==='confirm'?p.myConfirm:p.myResolve,sos=p.type==='s';
     const closes=sos&&kind==='resolved'&&!on&&!p.mine&&(p.resOthers||0)+1>=SOS_CLOSE_N; // V24: il mio «risolto» è quello che lo chiude
-    await quick(()=>{const u=snap(p,['myConfirm','confirms','myResolve','resolves','resolved','authRes','resBy','resT','sosPend','autoAt','autoClosed','crowdClosed','resOthers']);
+    const done=await quick(()=>{const u=snap(p,['closedAt','closedBy','myConfirm','confirms','myResolve','resolves','resolved','authRes','resBy','resT','sosPend','autoAt','autoClosed','crowdClosed','resOthers']);
         if(kind==='confirm'){p.myConfirm=!on;p.confirms+=on?-1:1}
-        else{p.resBy=new Set(p.resBy||[]);p.resT={...(p.resT||{})};if(on){p.resBy.delete(myId);delete p.resT[myId]}else{p.resBy.add(myId);p.resT[myId]=now()}}
+        else{p.resBy=new Set(p.resBy||[]);p.resT={...(p.resT||{})};if(on){p.resBy.delete(myId);delete p.resT[myId]}else{p.resBy.add(myId);p.resT[myId]=now()}
+          if(p.mine){p.closedAt=on?null:now();p.closedBy=on?null:'author'}}
         applyRes(p);return u},
       on?sb.from('post_reactions').delete().eq('post_id',id).eq('user_id',myId).eq('kind',kind):
         kind==='resolved'?(async()=>{await sb.from('post_reactions').delete().eq('post_id',id).eq('user_id',myId).eq('kind',kind);return sb.from('post_reactions').insert({post_id:id,user_id:myId,kind})})():
         sb.from('post_reactions').insert({post_id:id,user_id:myId,kind}),
-      on?null:kind==='confirm'?'Confermato ✓':p.mine&&sos?'SOS chiuso: non è più sulla mappa, lo trovi nello Storico':
+      on?(p.mine&&kind==='resolved'?'Riaperto: è di nuovo sulla mappa':null):kind==='confirm'?'Confermato ✓':p.mine&&sos?'SOS chiuso: non è più sulla mappa, lo trovi nello Storico':
         closes?'SOS chiuso: lo dicono '+SOS_CLOSE_N+' persone. Avvisiamo chi l\'ha creato':
-        sos?'Grazie: avvisiamo chi l\'ha creato. Lo chiude lui, oppure si chiude quando lo dicono '+SOS_CLOSE_N+' persone':p.mine?'Chiusa: non è più sulla mappa':'Segnato come risolto: lo chiude chi l\'ha scritto, altrimenti resta fino alla scadenza');
-    if(kind==='resolved'&&sos&&(p.mine||closes)){if(selPin===id)selPin=null;HIST=null;if(tab==='map')renderMapUi()}},
+        sos?'Grazie: avvisiamo chi l\'ha creato. Lo chiude lui, oppure si chiude quando lo dicono '+SOS_CLOSE_N+' persone':p.mine?'Chiusa: non è più sulla mappa di nessuno, la trovi nello Storico':'Segnato come risolto: lo chiude chi l\'ha scritto, altrimenti resta fino alla scadenza');
+    if(!done){load().then(ok=>{if(ok){render();refreshModal()}});return} // V29: se il pin è stato chiuso da altri nel frattempo, mostro subito lo stato vero
+    if(kind==='resolved'&&(p.mine||closes)){if(selPin===id)selPin=null;HIST=null;if(tab==='map')renderMapUi()}},
   // V20: chi ha creato l'SOS dice "Non ancora": resta aperto e chi l'aveva segnato risolto riceve un avviso
   sosHold:async id=>{const p=db.posts.find(x=>x.id===id);if(!p||!p.mine)return;
     await quick(()=>{const u=snap(p,['holdT','sosPend','autoAt','autoClosed','resolved','resBy','resT','resolves','resOthers','myResolve']);p.holdT=now();applyRes(p);return u}, // V25: conteggio, nomi e tasto ripartono da zero
@@ -2513,17 +2847,23 @@ const actions={
     const{error}=await sb.rpc('renew_sos',{p_post:id});
     if(error){toast(/renew_sos/.test(error.message||'')&&/find|exist/i.test(error.message||'')?'Il rinnovo funziona dopo l\'aggiornamento del database (SQL 19)':'Non rinnovato: '+error.message);return}
     toast('SOS rinnovato ✓ visibile per altre '+h+' ore');if(await load()){render();if(modalKind==='thread'&&openId===id)openThread(id)}},
-  editName:()=>{const me=PROF[myId]||{};openModal(`<h3>Nome e nome utente</h3><p class="meta">Il nome compare accanto alle tue domande e risposte; il nome utente è unico.</p>
-    <form id="nameForm" novalidate><label for="nameIn">Nome</label><input id="nameIn" maxlength="40" required value="${esc(db.me.name||'')}">
-    <label for="userIn">Nome utente</label><div class="at"><span>@</span><input id="userIn" maxlength="20" autocapitalize="none" autocorrect="off" spellcheck="false" value="${esc(me.u||'')}"></div>
-    <p class="umsg" id="userMsg">Da 3 a 20 caratteri: lettere minuscole, numeri, punto e trattino basso.</p>
-    <div class="btns"><button type="button" class="sec" data-close>Annulla</button><button class="pri">Salva</button></div></form>`,'name');
-    watchUser($('#userIn'),$('#userMsg'));
-    $('#nameForm').onsubmit=async e=>{e.preventDefault();const v=$('#nameIn').value.trim(),u=$('#userIn').value.trim().toLowerCase();if(!v)return;
-      if(!(await checkUser(u,$('#userMsg'))))return;
-      if(await run(sb.from('profiles').update({display_name:v,username:u}).eq('id',myId),'Profilo salvato'))closeModal();
+  // V29: nome e nome utente si cambiano al massimo una volta ogni 30 giorni ciascuno (lo controlla anche il database, supabase/21)
+  editName:async()=>{const me=PROF[myId]||{},q=await sb.from('profiles').select('name_changed_at,username_changed_at').eq('id',myId);const ch=q.error?{}:(q.data||[])[0]||{};
+    const free=t=>{const d=t?Date.parse(t)+30*24*H:0;return d>now()?new Date(d).toLocaleDateString('it-IT',{day:'numeric',month:'long'}):null},nL=free(ch.name_changed_at),uL=me.u?free(ch.username_changed_at):null;
+    openModal(`<h3>Nome e nome utente</h3><p class="meta">Il nome compare accanto alle tue domande e risposte; il nome utente è unico. Puoi cambiare ognuno dei due una volta ogni 30 giorni.</p>
+    <form id="nameForm" novalidate><label for="nameIn">Nome</label><input id="nameIn" maxlength="40" required value="${esc(db.me.name||'')}" ${nL?'disabled':''}>
+    ${nL?`<p class="umsg">L'hai cambiato da poco: potrai cambiarlo di nuovo dal ${nL}.</p>`:''}
+    <label for="userIn">Nome utente</label><div class="at"><span>@</span><input id="userIn" maxlength="20" autocapitalize="none" autocorrect="off" spellcheck="false" value="${esc(me.u||'')}" ${uL?'disabled':''}></div>
+    <p class="umsg" id="userMsg">${uL?`L'hai cambiato da poco: potrai cambiarlo di nuovo dal ${uL}.`:'Da 3 a 20 caratteri: lettere minuscole, numeri, punto e trattino basso.'}</p>
+    <div class="btns"><button type="button" class="sec" data-close>Annulla</button><button class="pri" ${nL&&uL?'disabled':''}>Salva</button></div></form>`,'name');
+    if(!uL)watchUser($('#userIn'),$('#userMsg'));
+    $('#nameForm').onsubmit=async e=>{e.preventDefault();const v=$('#nameIn').value.trim(),u=$('#userIn').value.trim().toLowerCase();if(!v){toast('Il nome non può essere vuoto');return}
+      const up={};if(!nL&&v!==(db.me.name||''))up.display_name=v;if(!uL&&u!==String(me.u||''))up.username=u;
+      if(!Object.keys(up).length){closeModal();return}
+      if(up.username&&!(await checkUser(u,$('#userMsg'))))return;
+      if(await run(sb.from('profiles').update(up).eq('id',myId),'Profilo salvato'))closeModal();
       else if(lastErr&&dupKey(lastErr)==='profiles_username_uq'){const m=$('#userMsg');if(m){m.textContent='@'+u+' è appena stato preso, scegline un altro.';m.className='umsg err'}}};
-    setTimeout(()=>$('#nameIn').select(),60)},
+    if(!nL)setTimeout(()=>{const i=$('#nameIn');if(i)i.select()},60)},
   profile:id=>openProfile(id),
   layers:()=>openLayers(),
   layer:async k=>{
@@ -2541,7 +2881,8 @@ const actions={
   mapF:()=>goMap(),
   // V19: pallino rosso "Urgenti" (in Home e in Amici; dalla Mappa porta a Home)
   // V24: pallini per tipo: il tocco filtra la Mappa su quel tipo (di nuovo = tutte); la tendina resta ridotta e si alza con la freccia
-  typeOpen:t=>{if(!TPL[t])return;const sh=$('#sheet');if(sh._drag&&now()-sh._drag<400)return;if(tab!=='map')setTab('map');typeView=typeView===t?null:t;selPin=null;spotSel=null;renderMapUi();
+  typeOpen:t=>{if(!TPL[t])return;const sh=$('#sheet');if(sh._drag&&now()-sh._drag<400)return;if(tab!=='map')setTab('map');const was=typeView;typeView=typeView===t?null:t;selPin=null;spotSel=null;renderMapUi();
+    if(was&&typeView&&sheetState()==='mid'){$('#sheet').scrollTop=0;return} // V29: da un tipo all'altro la tendina ha già la stessa altezza e la mappa non si muove
     setSheet(typeView?'mid':'min')}, // V25: con un tipo scelto la tendina sale a metà mappa (mai oltre) con l'elenco da scorrere
   typeAll:()=>{typeView=null;selPin=null;renderMapUi();setSheet('min')},
   urgOpen:()=>actions.typeOpen('s'),
@@ -2549,7 +2890,8 @@ const actions={
   feedUrg:()=>{feedType=feedType==='s'?null:'s';render()},friendsUrg:()=>{friendsType=friendsType==='s'?null:'s';render()},
   // V24: tasto Discussioni (chatpin) sulla Mappa: per ora una schermata «In arrivo». La struttura decisa da Giovanni il 10/12 (16:48)
   // è il Passo 6 di 03_Ricerca/…-con-chatpin.md: sezione con «+ Nuova discussione» e «In tendenza», da costruire nei sotto-passi 6a–6d.
-  chatroom:()=>openModal(`<span class="tag cat">In arrivo</span><h3>Discussioni</h3>
+  // V30: se il database è aggiornato apre la sezione Discussioni, altrimenti resta «In arrivo»
+  chatroom:()=>DISC_OK?(closeModal(),listReset('disc'),discTag=null,setTab('disc')):openModal(`<span class="tag cat">In arrivo</span><h3>Discussioni</h3>
     <p class="meta">Qui arriveranno le discussioni pubbliche in stile forum: senza posizione sulla mappa e senza scadenza, si trovano con la ricerca e con le parole chiave.</p>
     <div class="chatsoon"><div><i>+</i><span><b>Nuova discussione</b><br><span class="meta">Titolo, testo, #parole chiave e una foto, se vuoi.</span></span></div>
       <div><i>↗</i><span><b>In tendenza</b><br><span class="meta">Le discussioni più attive, con risposte, voti Utile e menzioni.</span></span></div>
@@ -2558,12 +2900,13 @@ const actions={
   // V24: pallini per tipo e «Filtra» in Feed e Amici
   feedType:t=>{feedType=TPL[t]&&feedType!==t?t:null;render()},friendsType:t=>{friendsType=TPL[t]&&friendsType!==t?t:null;render()},
   feedFilt:()=>{feedFilt=!feedFilt;render()},friendsFilt:()=>{friendsFilt=!friendsFilt;render()},
-  friendsCat:id=>{friendsCat=id;render()},friendsF:id=>{friendsF=id;render()},
   bell:()=>{closeModal();bellMark();setTab('act')},
   urgBack:()=>actions.typeAll(),
   pinClose:()=>{selPin=null;renderMapUi();setTimeout(updatePad,360)},
   pinGo:id=>{const p=db.posts.find(x=>x.id===id);if(!p)return;selPin=id;selAt=now();followMe=false;syncFollowBtn();
-    if(p.lat!=null&&p.lng!=null)map.panTo([p.lat,p.lng]);renderMapUi();if(sheetState()!=='min')setSheet('min');else setTimeout(updatePad,360)},
+    spotSel=null;renderMapUi();if(sheetState()!=='min')setSheet('min');
+    // V29: la mappa si centra dopo che la tendina ha preso la sua altezza, così il pin finisce nel mezzo della parte visibile, più da vicino
+    if(p.lat!=null&&p.lng!=null)setTimeout(()=>{updatePad();ml.easeTo({center:[p.lng,p.lat],zoom:Math.max(ml.getZoom(),Math.min(14,homeZ()+.3+Math.log2(5000/Math.max(300,p.radius||5000)))),duration:650})},400)},
   trafficChip:()=>{setTraffic(!PREF.traffic);renderMapUi();toast(PREF.traffic?'Traffico live acceso: verde scorre, rosso coda':'Traffico live spento')},
   // V19: toccando una domanda nell'elenco la mappa va sul suo pin e si apre la domanda (idea di Giovanni del 02/12)
   threadGo:id=>{const p=db.posts.find(x=>x.id===id);if(p&&p.lat!=null&&p.lng!=null)map.setView([p.lat,p.lng],Math.max(ml.getZoom(),15));openThread(id)},
@@ -2587,9 +2930,10 @@ const actions={
     <div class="btns"><button class="sec" data-close>Annulla</button><button class="pri" data-act="resetOk">Ripristina</button></div>`),
   resetOk:()=>{const{places,posts}=db;db=seed();db.places=places;db.posts=posts;db.me.name=(PROF[myId]||{}).n||'';save();closeModal();reloadSoon();toast('Demo locale ripristinata')}
 };
+Object.assign(actions,discActions);
 const BUSY=new Set();
 document.addEventListener('click',e=>{
-  const tb=e.target.closest('[data-tab]');if(tb){if(tb.dataset.tab==='map')goMap();else setTab(tb.dataset.tab);return}
+  const tb=e.target.closest('[data-tab]');if(tb){const t=tb.dataset.tab;if(t==='map')goMap();else{listReset(t);if(t==='feed')feedDF='recent';if(t==='friends')friendsDF='new';if(t==='me')meView='profile';setTab(t);if(t==='feed'||t==='friends')staleReload(5e3)}return}
   if(e.target.closest('[data-close]')||(e.target.id==='modal'&&modalKind!=='consent')){closeModal();return}
   const sg=e.target.closest('[data-name] [data-v]');if(sg&&sg.type==='button'&&!sg.closest('[data-multi]')){ // V21: le categorie (data-multi) si scelgono anche più di una
     sg.parentElement.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===sg));return}
@@ -2601,9 +2945,22 @@ document.addEventListener('click',e=>{
   const r=a.dataset.act==='whyAt'?f(a.dataset.v,a.dataset.id):a.dataset.act==='whyAsk'?f(a.dataset.id,a.dataset.v):f(a.dataset.id,a.dataset.v,a);
   if(r&&typeof r.then==='function'){BUSY.add(bk);r.finally(()=>BUSY.delete(bk))}
 });
+/* V29: tirando giù l'elenco (Feed, Amici, Gruppi, Attività) si torna allo stato iniziale e si ricarica; prima nel Feed non succedeva nulla */
+(()=>{const el=document.createElement('div');el.id='ptr';el.setAttribute('aria-hidden','true');el.innerHTML='<i></i>';document.body.appendChild(el);let y0=null,x0=0,v=null,d=0,busy=false;
+  const set=(px,cls)=>{el.className=cls||'';el.style.transform=`translate(-50%,${px}px)`;el.style.opacity=px>8?1:0};
+  document.addEventListener('touchstart',e=>{v=e.target.closest&&e.target.closest('.view');y0=null;if(!v||busy||v.scrollTop>0||e.touches.length!==1||v.id==='v-me')return;y0=e.touches[0].clientY;x0=e.touches[0].clientX;d=0},{passive:true});
+  document.addEventListener('touchmove',e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0,dx=Math.abs(e.touches[0].clientX-x0);if(v.scrollTop>0||dy<0||(d===0&&dx>dy)){y0=null;set(0);return}
+    d=dy;const px=Math.min(84,dy*.5);set(px,px>=56?'ready':'');if(dy>10&&e.cancelable)e.preventDefault()},{passive:false});
+  document.addEventListener('touchend',async()=>{if(y0==null)return;y0=null;if(d*.5<56){set(0);return}
+    busy=true;set(56,'spin');const t=v.id.slice(2);listReset(t);render();const ok=await load();if(ok)render();if(ok)viewReload(t);setTimeout(()=>{set(0);busy=false},250)});
+})();
+function viewReload(){DL={};PT=null;TAGI={};render()} // V30: anche gli elenchi delle Discussioni
+/* V29: su iPhone il doppio tocco ingrandiva tutta la pagina: lo blocco fuori dalla mappa (che resta zoomabile) */
+(()=>{let t0=0;document.addEventListener('touchend',e=>{const t=Date.now(),el=e.target;if(t-t0<320&&e.cancelable&&!(el.closest&&el.closest('#map,button,a,input,textarea,label,[data-act],[data-tab],[data-n]')))e.preventDefault();t0=t},{passive:false});
+  document.addEventListener('gesturestart',e=>{if(!(e.target.closest&&e.target.closest('#map')))e.preventDefault()})})();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalKind!=='consent')closeModal()});
 
-setInterval(()=>{if(!myId)return;db.posts.forEach(applyRes);render();if(modalKind==='thread'&&openId&&!$('#ansText').value)openThread(openId)},60000);
+setInterval(()=>{if(!myId)return;db.posts.forEach(applyRes);render();if(modalKind==='thread'&&openId&&!($('#ansText')||{}).value)openThread(openId)},60000);
 render();
 
 /* ---------- accesso ---------- */
@@ -2623,8 +2980,8 @@ async function enter(session){
 }
 async function openApp(){
   $('#auth').classList.add('hide');startGeo();
-  subscribe();render();toast('Ciao '+(db.me.name||'')+'!');maybeShare(true);await initPush();render();routeHash();
-  if(!(PROF[myId]||{}).pv)openConsent();
+  subscribe();render();toast('Ciao '+(db.me.name||'')+'!');maybeShare(true);await initPush();render();
+  takeDeep();if(!(PROF[myId]||{}).pv)openConsent();else routeHash(); // V29: il pin del link si apre dopo l'accesso (e dopo il consenso)
 }
 // V16: chi era già iscritto conferma una volta l'informativa e sceglie se mostrare la posizione agli amici
 // (prima era accesa di default: per il GDPR serve un gesto esplicito). La finestra non si chiude senza scelta.
@@ -2637,7 +2994,7 @@ function openConsent(){let on=false;
   $('#cShare').onclick=()=>{on=!on;$('#cShare').classList.toggle('on',on);$('#cShare').setAttribute('aria-checked',on)};
   $('#cOk').onclick=async()=>{$('#cOk').disabled=true;const{error}=await sb.rpc('accept_privacy',{p_version:PRIVACY_V,p_share_location:on});
     if(error){$('#cOk').disabled=false;toast('Non salvato: '+error.message);return}
-    closeModal();await load();render();lastShare=null;if(on)maybeShare(true);toast(on?'Posizione visibile ai tuoi amici':'Posizione spenta: puoi accenderla dal Profilo')}}
+    closeModal();await load();render();lastShare=null;if(on)maybeShare(true);toast(on?'Posizione visibile ai tuoi amici':'Posizione spenta: puoi accenderla dal Profilo');routeHash()}}
 function drawSetupAv(){$('#sAv').innerHTML=av('me','lg')+'<label for="avFile" aria-label="Aggiungi una foto profilo"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linejoin=\"round\"><path d=\"M4 8h3l2-3h6l2 3h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/></svg></label>'}
 let setupWatched=false;
 function showSetup(){
