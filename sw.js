@@ -9,8 +9,8 @@ self.addEventListener('push', e => {
     await self.registration.showNotification(d.title || 'App Locale', {
       body: d.body || 'Nuovo avviso',
       tag: d.tag,
-      icon: 'icon-v6-192.png',
-      badge: 'icon-v6-192.png',
+      icon: 'icon-v29-192.png',
+      badge: 'icon-v29-192.png',
       data: { url: d.url || './' }
     });
     if (typeof d.badge === 'number' && self.navigator.setAppBadge) {
