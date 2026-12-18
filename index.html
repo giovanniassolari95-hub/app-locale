@@ -956,6 +956,7 @@ async function load0(seq){
   if(PROF[myId]){db.me.name=PROF[myId].n}
   BLOCKS=bl.data.map(b=>b.blocked);FOLLOWS=new Set(pf.data.filter(f=>!f.muted).map(f=>f.post_id));MUTED=new Set(pf.data.filter(f=>f.muted).map(f=>f.post_id));
   if(ADMIN===null)sb.rpc('is_admin').then(r=>{ADMIN=!!r.data;if(ADMIN)loadReports()});
+  if(TEAM===null)checkTeam();
   LOC={};lc.data.forEach(l=>{const until=l.share_until?Date.parse(l.share_until):null;LOC[l.user_id]={lat:l.lat,lng:l.lng,acc:l.accuracy_m,area:l.precision==='area',until,t:Date.parse(l.updated_at)}});
   FR=fr.data.map(f=>({id:f.id,other:f.requester_id===myId?f.addressee_id:f.requester_id,status:f.status,incoming:f.addressee_id===myId}));
   NOTIFS=nt.data.map(n=>({id:'db'+n.id,dbId:n.id,text:n.body,t:Date.parse(n.created_at),read:!!n.read_at,post:n.post_id,group:n.group_id,disc:n.discussion_id||null,tab:n.kind.startsWith('friend')?'friends':n.kind==='report'?'settings':null})); // V29: la richiesta di amicizia si apre in Amici (prima Impostazioni restava sopra)
@@ -1103,6 +1104,30 @@ const pushTxt=()=>({on:'Attive su questo telefono: ricevi un avviso anche ad app
 // V13: prima di uscire tolgo questo telefono dalle notifiche, così non riceve avvisi dell'account
 async function dropPush(){try{const reg=swReg||(navigator.serviceWorker&&await navigator.serviceWorker.getRegistration());const sub=reg&&reg.pushManager&&await reg.pushManager.getSubscription();
   if(sub){await sb.from('push_subscriptions').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}}
+// ===== Pannello del team =====
+// La voce compare solo agli account del team (public.is_team). Il pannello non è in questo file:
+// lo consegna la funzione "pannello" di Supabase, solo a chi è nel team, e si apre in un riquadro a tutto schermo.
+let TEAM=null,teamFrame=null;
+function checkTeam(){TEAM=false;sb.rpc('is_team').then(r=>{TEAM=!r.error&&r.data===true;if(TEAM&&tab==='me')render()},()=>{})}
+function teamRow(){return TEAM?`<div class="sec-t">Team</div>
+    <div class="box2"><div class="row" data-act="teamPanel" style="cursor:pointer"><div><b>Pannello del team</b><div class="meta">Traguardi, lavori e consumi</div></div><span class="meta">›</span></div></div>`:''}
+async function openTeamPanel(){
+  if(teamFrame)return;
+  let html='';
+  try{const r=await fetch(`${SB_URL}/functions/v1/pannello`,{headers:{Authorization:'Bearer '+jwt,apikey:SB_KEY}});if(r.ok)html=(await r.json()).html||''}catch(e){}
+  if(!html){toast('Pannello non disponibile');return}
+  const f=document.createElement('iframe');
+  f.title='Pannello del team';
+  f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#f3f5f9';
+  f.srcdoc=html;document.body.appendChild(f);teamFrame=f;
+}
+window.addEventListener('message',e=>{
+  if(!teamFrame||e.source!==teamFrame.contentWindow)return;
+  const m=e.data||{},w=teamFrame.contentWindow;
+  if(m.tipo==='pm-ready')w.postMessage({tipo:'pm-init',url:SB_URL,key:SB_KEY,jwt},location.origin);
+  else if(m.tipo==='pm-token')w.postMessage({tipo:'pm-token-ok',jwt},location.origin);
+  else if(m.tipo==='pm-close'){teamFrame.remove();teamFrame=null}
+});
 async function logoutAll(){await dropPush();await sb.auth.signOut().catch(()=>{});location.replace(APP_URL)}
 function clearBadge(){try{navigator.clearAppBadge&&navigator.clearAppBadge()}catch(e){}}
 
@@ -2071,6 +2096,7 @@ function renderSettings(){
     <div class="box2">${REPORTS.length?REPORTS.map(r=>`<div class="row" style="display:block"><b>${esc(TT[r.target_type]||r.target_type)} · ${esc((REASONS.find(x=>x[0]===r.reason)||[0,r.reason])[1])}</b>
       <div class="meta">${r.target_user?esc(user(r.target_user).n)+' · ':''}${ago(Date.parse(r.created_at))}${r.excerpt?' · “'+esc(r.excerpt)+'”':''}${r.note?'<br>Nota: '+esc(r.note):''}</div>
       <div class="acts" style="margin-top:6px">${r.target_type!=='user'?`<button class="red" data-act="modRemove" data-id="${r.id}">Rimuovi il contenuto</button>`:''}${r.target_type==='discussion'?`<button data-act="disc" data-id="${r.target_id}">Apri</button>`:''}<button data-act="modIgnore" data-id="${r.id}">${r.target_type.startsWith('discussion')?'Va bene, lasciala visibile':'Ignora'}</button></div></div>`).join(''):'<div class="row"><div class="meta">Nessuna segnalazione da controllare.</div></div>'}</div>`:''}
+    ${teamRow()}
     <div class="sec-t">Account</div>
     <div class="box2">
       <div class="row"><div><b>${esc(myEmail)}</b><div class="meta">Accesso attivo · domande e risposte nel database condiviso</div></div><button class="small sec" data-act="logout">Esci</button></div>
@@ -2736,6 +2762,7 @@ const actions={
     const ok=await run(sb.rpc('add_answer',args),'Risposta salvata: +10 punti');
     if(ok){ta.value='';ansPhoto=null;ansPlaceSel=null;openThread(id)}else if(btn){btn.disabled=false;btn.textContent='Invia risposta'}},
   logout:()=>logoutAll(),
+  teamPanel:()=>openTeamPanel(),
   // V16: foto profilo aperta in un cerchio, più piccola, sopra la scheda (tocca ovunque per chiudere)
   avZoom:id=>{const a=safeImg(user(id).a);if(!a)return;const lb=$('#lightbox');
     lb.innerHTML=`<figure><img src="${esc(a)}" alt="Foto profilo di ${esc(user(id).n)}"><figcaption>${esc(user(id).n)}</figcaption></figure>`;
